@@ -381,19 +381,25 @@ SAT-решатель~\cite{de2008z3} определяет, существует 
       env=countauthorvakscopuswos, filter=vakscopuswos]%
       \printbibliography[heading=nobibheading, section=1,
     env=countauthorscopuswos,    filter=scopuswos]}%
+
     %
     \nocite{*}%
     %
-    {\publications} Основные результаты по теме диссертации изложены
+
+    {\publications}. Основные результаты по теме диссертации изложены
     в~\arabic{citeauthor}~печатных изданиях,
-    \arabic{citeauthorvak} из которых изданы в журналах,
-    рекомендованных ВАК%
+    \arabic{citeauthorvak} из которых изданы в журналах, входящих в
+    Перечень рецензируемых научных изданий, в которых должны быть
+    опубликованы основные научные результаты диссертаций на соискание
+    ученой степени кандидата наук, на соискание ученой степени
+    доктора наук, представляемых к защите в диссертационные советы
+    МФТИ~\cite{sitito_1, sitito_2}%
     \ifnum \value{citeauthorscopuswos}>0%
     , \arabic{citeauthorscopuswos} "--- в~периодических научных
     журналах, индексируемых Web of~Science и Scopus%
     \fi%
     \ifnum \value{citeauthorconf}>0%
-    , \arabic{citeauthorconf} "--- в~тезисах докладов.
+    , \arabic{citeauthorconf} в~тезисах докладов~\cite{mipt68}.
     \else%
     .
     \fi%
