@@ -28,9 +28,14 @@ nofoot, nomarginpar} %, heightrounded, showframe
 %%% Выравнивание и переносы %%%
 %% http://tex.stackexchange.com/questions/241343/what-is-the-meaning-of-fussy-sloppy-emergencystretch-tolerance-hbadness
 %% http://www.latex-community.org/forum/viewtopic.php?p=70342#p70342
-\tolerance 1414
+% Отключаем переносы слов по всему документу: слова целиком
+% переносятся на следующую строку, для компенсации увеличены
+% tolerance и emergencystretch
+\hyphenpenalty 10000    % Запрещаем перенос слов
+\exhyphenpenalty 10000  % Запрещаем разрыв после явных дефисов
+\tolerance 2000
 \hbadness 1414
-\emergencystretch 1.5em % В случае проблем регулировать в первую очередь
+\emergencystretch 3em % В случае проблем регулировать в первую очередь
 \hfuzz 0.3pt
 \vfuzz \hfuzz
 %\raggedbottom
