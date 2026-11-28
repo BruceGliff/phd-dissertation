@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 680">
+  <style>
+    .box { fill: #bdf2f7; stroke: #333; stroke-width: 1.5; }
+    .label { font-family: sans-serif; font-size: 16px; fill: #111; }
+    .title { font-family: sans-serif; font-size: 16px; fill: #111; }
+    .arrow { fill: none; stroke: #333; stroke-width: 1.5; stroke-dasharray: 5,3; }
+    .line { stroke: #333; stroke-width: 2; }
+    .inner-box { fill: #fff; stroke: #333; stroke-width: 1.5; }
+  </style>
+
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#333" />
+    </marker>
+  </defs>
+
+  <!-- ================= SECTION A ================= -->
+  <text x="10" y="20" class="title">A</text>
+
+  <!-- Memory Box (Top Center) -->
+  <rect x="185" y="15" width="80" height="60" class="box" />
+  <text x="195" y="35" class="label">V</text>
+  <rect x="215" y="35" width="30" height="25" class="inner-box" />
+  <text x="225" y="53" class="label">5</text>
+  <text x="280" y="50" class="label">Memory</text>
+
+  <!-- Connecting Lines -->
+  <line x1="225" y1="75" x2="225" y2="110" class="line" />
+  <line x1="165" y1="110" x2="285" y2="110" class="line" />
+
+  <!-- Cache Left -->
+  <rect x="105" y="95" width="60" height="30" class="box" />
+  <text x="50" y="115" class="label">Cache</text>
+  <rect x="130" y="97" width="25" height="25" class="inner-box" />
+  <text x="137" y="115" class="label">5</text>
+  <line x1="135" y1="125" x2="135" y2="145" class="line" />
+  <line x1="95" y1="145" x2="135" y2="145" class="line" />
+  <line x1="95" y1="145" x2="95" y2="160" class="line" />
+
+  <!-- Cache Right -->
+  <rect x="285" y="95" width="60" height="30" class="box" />
+  <text x="350" y="115" class="label">Cache</text>
+  <line x1="315" y1="125" x2="315" y2="145" class="line" />
+  <line x1="315" y1="145" x2="375" y2="145" class="line" />
+  <line x1="375" y1="145" x2="375" y2="160" class="line" />
+
+  <!-- Core A -->
+  <rect x="45" y="160" width="75" height="45" rx="10" ry="10" fill="#fff" stroke="#333" stroke-width="1.5" />
+  <text x="55" y="187" class="label">Core A</text>
+
+  <!-- Core B -->
+  <rect x="345" y="160" width="75" height="45" rx="10" ry="10" fill="#fff" stroke="#333" stroke-width="1.5" />
+  <text x="355" y="187" class="label">Core B</text>
+
+  <!-- Dashed Arrow -->
+  <path d="M 215 50 Q 120 50 110 160" class="arrow" marker-end="url(#arrowhead)" />
+
+  <!-- ================= SECTION B ================= -->
+  <line x1="0" y1="220" x2="450" y2="220" stroke="#333" stroke-width="2" stroke-dasharray="5,5" />
+  <text x="10" y="240" class="title">B</text>
+
+  <!-- Memory Box -->
+  <rect x="185" y="235" width="80" height="60" class="box" />
+  <text x="195" y="255" class="label">V</text>
+  <rect x="215" y="255" width="30" height="25" class="inner-box" />
+  <text x="225" y="273" class="label">5</text>
+  <text x="280" y="270" class="label">Memory</text>
+
+  <!-- Connecting Lines -->
+  <line x1="225" y1="295" x2="225" y2="330" class="line" />
+  <line x1="165" y1="330" x2="285" y2="330" class="line" />
+
+  <!-- Cache Left -->
+  <rect x="105" y="315" width="60" height="30" class="box" />
+  <text x="50" y="335" class="label">Cache</text>
+  <rect x="130" y="317" width="25" height="25" class="inner-box" />
+  <text x="137" y="335" class="label">5</text>
+  <line x1="135" y1="345" x2="135" y2="365" class="line" />
+  <line x1="95" y1="365" x2="135" y2="365" class="line" />
+  <line x1="95" y1="365" x2="95" y2="380" class="line" />
+
+  <!-- Cache Right -->
+  <rect x="285" y="315" width="60" height="30" class="box" />
+  <text x="350" y="335" class="label">Cache</text>
+  <rect x="305" y="317" width="25" height="25" class="inner-box" />
+  <text x="312" y="335" class="label">5</text>
+  <line x1="315" y1="345" x2="315" y2="365" class="line" />
+  <line x1="315" y1="365" x2="375" y2="365" class="line" />
+  <line x1="375" y1="365" x2="375" y2="380" class="line" />
+
+  <!-- Core A -->
+  <rect x="45" y="380" width="75" height="45" rx="10" ry="10" fill="#fff" stroke="#333" stroke-width="1.5" />
+  <text x="55" y="407" class="label">Core A</text>
+
+  <!-- Core B -->
+  <rect x="345" y="380" width="75" height="45" rx="10" ry="10" fill="#fff" stroke="#333" stroke-width="1.5" />
+  <text x="355" y="407" class="label">Core B</text>
+
+  <!-- Dashed Arrow -->
+  <path d="M 245 270 Q 320 270 360 380" class="arrow" marker-end="url(#arrowhead)" />
+
+
+  <!-- ================= SECTION C ================= -->
+  <line x1="0" y1="440" x2="450" y2="440" stroke="#333" stroke-width="2" stroke-dasharray="5,5" />
+  <text x="10" y="460" class="title">C</text>
+
+  <!-- Memory Box -->
+  <rect x="185" y="455" width="80" height="60" class="box" />
+  <text x="195" y="475" class="label">V</text>
+  <rect x="215" y="475" width="30" height="25" class="inner-box" />
+  <text x="225" y="493" class="label">8</text>
+  <text x="280" y="490" class="label">Memory</text>
+
+  <!-- Connecting Lines -->
+  <line x1="225" y1="515" x2="225" y2="550" class="line" />
+  <line x1="165" y1="550" x2="285" y2="550" class="line" />
+
+  <!-- Cache Left -->
+  <rect x="105" y="535" width="60" height="30" class="box" />
+  <text x="50" y="555" class="label">Cache</text>
+  <rect x="130" y="537" width="25" height="25" class="inner-box" />
+  <text x="137" y="555" class="label">5</text>
+  <line x1="135" y1="565" x2="135" y2="585" class="line" />
+  <line x1="95" y1="585" x2="135" y2="585" class="line" />
+  <line x1="95" y1="585" x2="95" y2="600" class="line" />
+
+  <!-- Cache Right -->
+  <rect x="285" y="535" width="60" height="30" class="box" />
+  <text x="350" y="555" class="label">Cache</text>
+  <rect x="305" y="537" width="25" height="25" class="inner-box" />
+  <text x="312" y="555" class="label">8</text>
+  <line x1="315" y1="565" x2="315" y2="585" class="line" />
+  <line x1="315" y1="585" x2="375" y2="585" class="line" />
+  <line x1="375" y1="585" x2="375" y2="600" class="line" />
+
+  <!-- Core A -->
+  <rect x="45" y="600" width="75" height="45" rx="10" ry="10" fill="#fff" stroke="#333" stroke-width="1.5" />
+  <text x="55" y="627" class="label">Core A</text>
+
+  <!-- Core B -->
+  <rect x="345" y="600" width="75" height="45" rx="10" ry="10" fill="#fff" stroke="#333" stroke-width="1.5" />
+  <text x="355" y="627" class="label">Core B</text>
+
+  <!-- Dashed Arrow -->
+  <path d="M 360 600 Q 280 590 240 500" class="arrow" marker-end="url(#arrowhead)" />
+
+</svg>
