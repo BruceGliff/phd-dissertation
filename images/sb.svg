@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 420">
+  <style>
+    .box { stroke: #333; stroke-width: 1.5; }
+    .line { stroke: #333; stroke-width: 1.5; fill: none; }
+    .label { font-family: sans-serif; font-size: 18px; fill: #111; }
+    .rotated-label { font-family: sans-serif; font-size: 18px; fill: #111; }
+  </style>
+
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#333" />
+    </marker>
+  </defs>
+
+  <!-- CPU Boxes -->
+  <rect x="10" y="10" width="110" height="65" class="box" fill="#b8bdf9" />
+  <text x="43" y="50" class="label">CPU</text>
+
+  <rect x="145" y="10" width="110" height="65" class="box" fill="#b8bdf9" />
+  <text x="178" y="50" class="label">CPU</text>
+
+  <rect x="280" y="10" width="110" height="65" class="box" fill="#b8bdf9" />
+  <text x="313" y="50" class="label">CPU</text>
+
+  <!-- Buffer Boxes -->
+  <rect x="60" y="145" width="60" height="130" class="box" fill="#f9b8b8" />
+  <text x="90" y="220" class="rotated-label" text-anchor="middle" transform="rotate(-75, 90, 210)">Buffer</text>
+
+  <rect x="200" y="145" width="60" height="130" class="box" fill="#f9b8b8" />
+  <text x="230" y="220" class="rotated-label" text-anchor="middle" transform="rotate(-75, 230, 210)">Buffer</text>
+
+  <rect x="335" y="145" width="60" height="130" class="box" fill="#f9b8b8" />
+  <text x="365" y="220" class="rotated-label" text-anchor="middle" transform="rotate(-75, 365, 210)">Buffer</text>
+
+  <!-- Memory Box -->
+  <rect x="10" y="345" width="380" height="65" class="box" fill="#b8f9b8" />
+  <text x="170" y="385" class="label">Memory</text>
+
+  <!-- Flow 1 (Left) -->
+  <!-- Memory to CPU (upward arrow) -->
+  <line x1="45" y1="345" x2="45" y2="75" class="line" marker-end="url(#arrowhead)" />
+  <!-- CPU to Buffer (downward arrow) -->
+  <line x1="85" y1="75" x2="85" y2="145" class="line" marker-end="url(#arrowhead)" />
+  <!-- Buffer to Memory (downward arrow) -->
+  <line x1="85" y1="275" x2="85" y2="345" class="line" marker-end="url(#arrowhead)" />
+
+  <!-- Flow 2 (Middle) -->
+  <!-- Memory to CPU (upward arrow) -->
+  <line x1="185" y1="345" x2="185" y2="75" class="line" marker-end="url(#arrowhead)" />
+  <!-- CPU to Buffer (downward arrow) -->
+  <line x1="225" y1="75" x2="225" y2="145" class="line" marker-end="url(#arrowhead)" />
+  <!-- Buffer to Memory (downward arrow) -->
+  <line x1="225" y1="275" x2="225" y2="345" class="line" marker-end="url(#arrowhead)" />
+
+  <!-- Flow 3 (Right) -->
+  <!-- Memory to CPU (upward arrow) -->
+  <line x1="320" y1="345" x2="320" y2="75" class="line" marker-end="url(#arrowhead)" />
+  <!-- CPU to Buffer (downward arrow) -->
+  <line x1="360" y1="75" x2="360" y2="145" class="line" marker-end="url(#arrowhead)" />
+  <!-- Buffer to Memory (downward arrow) -->
+  <line x1="360" y1="275" x2="360" y2="345" class="line" marker-end="url(#arrowhead)" />
+
+  <!-- Horizontal Connecting Lines (Buffer to vertical lines) -->
+  <line x1="45" y1="210" x2="60" y2="210" class="line" />
+  <line x1="185" y1="210" x2="200" y2="210" class="line" />
+  <line x1="320" y1="210" x2="335" y2="210" class="line" />
+
+</svg>
