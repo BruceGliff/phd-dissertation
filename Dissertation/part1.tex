@@ -438,7 +438,7 @@ R[x]} -- чтение из адреса \texttt{x} в переменную \text
 \texttt{(d)}, несмотря на то, что в рамках одного ядра эти операции
 исполняются последовательно друг за другом.
 
-\begin{minipage}[ht]{\textwidth}
+\begin{minipage}[ht]{\dimexpr\twless-\lmarg\relax}
   \centering
   \lstinputlisting[caption={Операции записи и чтения на двух ядрах.},
     label={lst:st-ld},
@@ -1081,7 +1081,7 @@ LR/SC могут быть использованы для реализации l
 данных. Пример реализации операции compare-and-swap с использованием
 LR/SC приведён в листинге~\ref{lst:cas}.
 
-\begin{minipage}{\textwidth}
+\begin{minipage}{\dimexpr\twless-\lmarg\relax}
   \centering
   \lstinputlisting[caption={Пример реализации CAS с использованием LR/SC.},
   label={lst:cas}, captionpos=b]{src/cas.asm}
@@ -1216,7 +1216,7 @@ $rs2$) был чётным, поскольку следующий нечётны
 
 Псевдокод операции AMOCAS.Q представлен в листинге~\ref{lst:amocas}.
 
-\begin{minipage}{\textwidth}
+\begin{minipage}{\dimexpr\twless-\lmarg\relax}
   \centering
   \lstinputlisting[caption={Псевдокод операции AMOCAS.Q.},
   label={lst:amocas}, captionpos=b]{src/amocas.txt}
@@ -1452,7 +1452,7 @@ $co$ и $fr$ с помощью операций объединения, пере
 P1 сначала выполняется запись единицы в память, затем чтение из
 памяти, изменяемой другим потоком.
 
-\begin{minipage}[ht]{\textwidth}
+\begin{minipage}[ht]{\dimexpr\twless-\lmarg\relax}
   \centering
   \lstinputlisting[caption={Пример литмус-теста}, label={lst:litmus-ex},
   captionpos=b]{src/litmus-example.txt}
@@ -1465,13 +1465,13 @@ P1 сначала выполняется запись единицы в памя
 состояния регистра EAX, как показано на листинге~\ref{lst:sc-states},
 что соответствует описанию SC-модели в разделе~\ref{sec:SC}.
 
-\begin{minipage}[ht]{\textwidth}
+\begin{minipage}[ht]{\dimexpr\twless-\lmarg\relax}
   \centering
   \lstinputlisting[caption={Описание SC-модели памяти для herd7},
   label={lst:sc-model}, captionpos=b]{src/sc-model.txt}
 \end{minipage}
 
-\begin{minipage}[ht]{1\textwidth}
+\begin{minipage}[ht]{\dimexpr\twless-\lmarg\relax}
   \centering
   \lstinputlisting[caption={Результат моделирования в herd7},
   label={lst:sc-states}, captionpos=b]{src/sc-states.txt}
@@ -1481,7 +1481,7 @@ P1 сначала выполняется запись единицы в памя
 вычисляя допустимые состояния, что накладывает определённые
 ограничения. Рассмотрим пример на листинге~\ref{lst:sc-inf}.
 
-\begin{minipage}[b]{1\textwidth}
+\begin{minipage}[b]{\dimexpr\twless-\lmarg\relax}
   \centering
   \lstinputlisting[caption={Тест с потенциально бесконечным
   множеством состояний}, label={lst:sc-inf}, captionpos=b]{src/sc-inf.txt}
@@ -1673,7 +1673,7 @@ PSO, WMO и POWER. В отличие от классических систем�
 проверяемой системы и создаёт последовательности операций напрямую
 для интерфейса подсистемы памяти:
 
-\begin{minipage}[ht]{\textwidth}
+\begin{minipage}[ht]{\dimexpr\twless-\lmarg\relax}
   \centering
   \lstinputlisting[caption={Пример трассы в формате Axe.},
     label={lst:axe-example},
@@ -1961,12 +1961,13 @@ POR/DPOR широко используются в теории верифика�
   \label{tab:ch1-comparison}
   \centering
   \renewcommand{\arraystretch}{1.4}
-  \begin{tabular}{|p{2.6cm}|p{3.2cm}|p{3.2cm}|p{3.2cm}|p{3.2cm}|}
+  \small
+  \begin{tabular}{|p{2.7cm}|p{2.9cm}|p{2.6cm}|p{4.2cm}|p{2.6cm}|}
     \hline
     \centering\textbf{подход} &
     \centering\textbf{типы операций} &
     \centering\textbf{число операций} &
-    \centering\textbf{диагно\-сти\-ру\-е\-мость ошибки} &
+    \centering\textbf{диагностируемость ошибки} &
     \centering\textbf{требования к среде}\arraybackslash \\
     \hline
     Литмус-тесты \newline (\ref{sec:litmus-intro}) &

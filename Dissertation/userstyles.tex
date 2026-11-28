@@ -218,118 +218,115 @@
     %    keywordstyle=\color{blue},      % keyword style
     commentstyle=\color{ForestGreen}\emph,% comment style
     stringstyle=\color{Mahogany},   % string literal style
-  escapeinside={\%*}{*)},         % if you want to add a comment
-  % within your code
-  morekeywords={*,...},           % if you want to add more keywords to the set
-  inputencoding=utf8,             % кодировка кода
-  xleftmargin={\lmarg},           % Чтобы весь код и полоска с
-  % номерами строк была смещена влево, так чтобы цифры не вылезали за
-  % пределы текста слева
-}
+    morekeywords={*,...},           % if you want to add more
+    % keywords to the set
+    inputencoding=utf8,             % кодировка кода
+  }
 
-%http://tex.stackexchange.com/questions/26872/smaller-frame-with-listings
-% Окружение, чтобы листинг был компактнее обведен рамкой, если она
-% задается, а не на всю ширину текста
-\makeatletter
-\newenvironment{SmallListing}[1][]
-{\lstset{#1}\VerbatimEnvironment
-\begin{VerbatimOut}{VerbEnv.tmp}}
-  {
-  \end{VerbatimOut}\settowidth\@tempdima{%
-  \lstinputlisting{VerbEnv.tmp}}
-\minipage{\@tempdima}\lstinputlisting{VerbEnv.tmp}\endminipage}
-\makeatother
+  %http://tex.stackexchange.com/questions/26872/smaller-frame-with-listings
+  % Окружение, чтобы листинг был компактнее обведен рамкой, если она
+  % задается, а не на всю ширину текста
+  \makeatletter
+  \newenvironment{SmallListing}[1][]
+  {\lstset{#1}\VerbatimEnvironment
+  \begin{VerbatimOut}{VerbEnv.tmp}}
+    {
+    \end{VerbatimOut}\settowidth\@tempdima{%
+    \lstinputlisting{VerbEnv.tmp}}
+  \minipage{\@tempdima}\lstinputlisting{VerbEnv.tmp}\endminipage}
+  \makeatother
 
-\DefineVerbatimEnvironment% с шрифтом 12 пт
-{Verb}{Verbatim}
-{fontsize=\fontsize{12pt}{14pt}\selectfont}
+  \DefineVerbatimEnvironment% с шрифтом 12 пт
+  {Verb}{Verbatim}
+  {fontsize=\fontsize{12pt}{14pt}\selectfont}
 
-\newfloat[chapter]{ListingEnv}{lol}{Листинг}
+  \newfloat[chapter]{ListingEnv}{lol}{Листинг}
 
-\renewcommand{\lstlistingname}{Листинг}
+  \renewcommand{\lstlistingname}{Листинг}
 
-%Общие счётчики окружений листингов
-%http://tex.stackexchange.com/questions/145546/how-to-make-figure-and-listing-share-their-counter
-% Если смешивать плавающие и не плавающие окружения, то могут быть
-% проблемы с нумерацией
-\makeatletter
-\AfterEndPreamble{% https://tex.stackexchange.com/a/252682
-  \let\c@ListingEnv\relax % drop existing counter "ListingEnv"
-  \newaliascnt{ListingEnv}{lstlisting} % команда требует пакет aliascnt
-  \let\ftype@lstlisting\ftype@ListingEnv % give the floats the same precedence
-}
-\makeatother
+  %Общие счётчики окружений листингов
+  %http://tex.stackexchange.com/questions/145546/how-to-make-figure-and-listing-share-their-counter
+  % Если смешивать плавающие и не плавающие окружения, то могут быть
+  % проблемы с нумерацией
+  \makeatletter
+  \AfterEndPreamble{% https://tex.stackexchange.com/a/252682
+    \let\c@ListingEnv\relax % drop existing counter "ListingEnv"
+    \newaliascnt{ListingEnv}{lstlisting} % команда требует пакет aliascnt
+    \let\ftype@lstlisting\ftype@ListingEnv % give the floats the same precedence
+  }
+  \makeatother
 
-% значок С++ — используйте команду \cpp
-\newcommand{\cpp}{%
-  C\nolinebreak\hspace{-.05em}%
-  \raisebox{.2ex}{+}\nolinebreak\hspace{-.10em}%
-  \raisebox{.2ex}{+}%
-}
+  % значок С++ — используйте команду \cpp
+  \newcommand{\cpp}{%
+    C\nolinebreak\hspace{-.05em}%
+    \raisebox{.2ex}{+}\nolinebreak\hspace{-.10em}%
+    \raisebox{.2ex}{+}%
+  }
 
-%%% Ради примера во второй главе
-\let\originalepsilon\epsilon
-\let\originalphi\phi
-\let\originalkappa\kappa
-\let\originalle\le
-\let\originalleq\leq
-\let\originalge\ge
-\let\originalgeq\geq
-\let\originalemptyset\emptyset
-\let\originaltan\tan
-\let\originalcot\cot
-\let\originalcsc\csc
+  %%% Ради примера во второй главе
+  \let\originalepsilon\epsilon
+  \let\originalphi\phi
+  \let\originalkappa\kappa
+  \let\originalle\le
+  \let\originalleq\leq
+  \let\originalge\ge
+  \let\originalgeq\geq
+  \let\originalemptyset\emptyset
+  \let\originaltan\tan
+  \let\originalcot\cot
+  \let\originalcsc\csc
 
-%%% Русская традиция начертания математических знаков
-\renewcommand{\le}{\ensuremath{\leqslant}}
-\renewcommand{\leq}{\ensuremath{\leqslant}}
-\renewcommand{\ge}{\ensuremath{\geqslant}}
-\renewcommand{\geq}{\ensuremath{\geqslant}}
-\renewcommand{\emptyset}{\varnothing}
+  %%% Русская традиция начертания математических знаков
+  \renewcommand{\le}{\ensuremath{\leqslant}}
+  \renewcommand{\leq}{\ensuremath{\leqslant}}
+  \renewcommand{\ge}{\ensuremath{\geqslant}}
+  \renewcommand{\geq}{\ensuremath{\geqslant}}
+  \renewcommand{\emptyset}{\varnothing}
 
-%%% Русская традиция начертания математических функций (на случай
-% копирования из зарубежных источников)
-\renewcommand{\tan}{\operatorname{tg}}
-\renewcommand{\cot}{\operatorname{ctg}}
-\renewcommand{\csc}{\operatorname{cosec}}
+  %%% Русская традиция начертания математических функций (на случай
+  % копирования из зарубежных источников)
+  \renewcommand{\tan}{\operatorname{tg}}
+  \renewcommand{\cot}{\operatorname{ctg}}
+  \renewcommand{\csc}{\operatorname{cosec}}
 
-%%% Русская традиция начертания греческих букв (греческие буквы
-% вертикальные, через пакет upgreek)
-\renewcommand{\epsilon}{\ensuremath{\upvarepsilon}}   %  русская традиция записи
-\renewcommand{\phi}{\ensuremath{\upvarphi}}
-%\renewcommand{\kappa}{\ensuremath{\varkappa}}
-\renewcommand{\alpha}{\upalpha}
-\renewcommand{\beta}{\upbeta}
-\renewcommand{\gamma}{\upgamma}
-\renewcommand{\delta}{\updelta}
-\renewcommand{\varepsilon}{\upvarepsilon}
-\renewcommand{\zeta}{\upzeta}
-\renewcommand{\eta}{\upeta}
-\renewcommand{\theta}{\uptheta}
-\renewcommand{\vartheta}{\upvartheta}
-\renewcommand{\iota}{\upiota}
-\renewcommand{\kappa}{\upkappa}
-\renewcommand{\lambda}{\uplambda}
-\renewcommand{\mu}{\upmu}
-\renewcommand{\nu}{\upnu}
-\renewcommand{\xi}{\upxi}
-\renewcommand{\pi}{\uppi}
-\renewcommand{\varpi}{\upvarpi}
-\renewcommand{\rho}{\uprho}
-%\renewcommand{\varrho}{\upvarrho}
-\renewcommand{\sigma}{\upsigma}
-%\renewcommand{\varsigma}{\upvarsigma}
-\renewcommand{\tau}{\uptau}
-\renewcommand{\upsilon}{\upupsilon}
-\renewcommand{\varphi}{\upvarphi}
-\renewcommand{\chi}{\upchi}
-\renewcommand{\psi}{\uppsi}
-\renewcommand{\omega}{\upomega}
+  %%% Русская традиция начертания греческих букв (греческие буквы
+  % вертикальные, через пакет upgreek)
+  \renewcommand{\epsilon}{\ensuremath{\upvarepsilon}}   %  русская
+  % традиция записи
+  \renewcommand{\phi}{\ensuremath{\upvarphi}}
+  %\renewcommand{\kappa}{\ensuremath{\varkappa}}
+  \renewcommand{\alpha}{\upalpha}
+  \renewcommand{\beta}{\upbeta}
+  \renewcommand{\gamma}{\upgamma}
+  \renewcommand{\delta}{\updelta}
+  \renewcommand{\varepsilon}{\upvarepsilon}
+  \renewcommand{\zeta}{\upzeta}
+  \renewcommand{\eta}{\upeta}
+  \renewcommand{\theta}{\uptheta}
+  \renewcommand{\vartheta}{\upvartheta}
+  \renewcommand{\iota}{\upiota}
+  \renewcommand{\kappa}{\upkappa}
+  \renewcommand{\lambda}{\uplambda}
+  \renewcommand{\mu}{\upmu}
+  \renewcommand{\nu}{\upnu}
+  \renewcommand{\xi}{\upxi}
+  \renewcommand{\pi}{\uppi}
+  \renewcommand{\varpi}{\upvarpi}
+  \renewcommand{\rho}{\uprho}
+  %\renewcommand{\varrho}{\upvarrho}
+  \renewcommand{\sigma}{\upsigma}
+  %\renewcommand{\varsigma}{\upvarsigma}
+  \renewcommand{\tau}{\uptau}
+  \renewcommand{\upsilon}{\upupsilon}
+  \renewcommand{\varphi}{\upvarphi}
+  \renewcommand{\chi}{\upchi}
+  \renewcommand{\psi}{\uppsi}
+  \renewcommand{\omega}{\upomega}
 
-% FIXME somehow it does not work in userpackages and early 227 line
-% of this file.
-\usepackage{algorithm}
-\usepackage[noend]{algpseudocode}
-\floatname{algorithm}{Алгоритм}
-\algrenewcommand\algorithmicrequire{\textbf{Input:}}
-\algrenewcommand\algorithmicensure{\textbf{Output:}}
+  % FIXME somehow it does not work in userpackages and early 227 line
+  % of this file.
+  \usepackage{algorithm}
+  \usepackage[noend]{algpseudocode}
+  \floatname{algorithm}{Алгоритм}
+  \algrenewcommand\algorithmicrequire{\textbf{Input:}}
+  \algrenewcommand\algorithmicensure{\textbf{Output:}}

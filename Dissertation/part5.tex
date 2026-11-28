@@ -35,9 +35,9 @@
   \centering
   \begin{tabular}{|c|c|c|}
     \hline
-    \textbf{Размер множества} & \textbf{
+    \textbf{Размер множества} & \textbf{\small
       \begin{tabular}[c]{@{}c@{}}Общее количество \\ линейных порядков
-    \end{tabular}} & \textbf{
+    \end{tabular}} & \textbf{\small
       \begin{tabular}[c]{@{}c@{}}Количество линейных порядков с
         \\ учётом эквивалентности
     \end{tabular}} \\ \hline
@@ -206,7 +206,7 @@ $P^{\rightarrow}$, либо $P^{\leftarrow}$).
 
 \begin{minipage}[ht]{0.3\textwidth}
   \centering
-  \lstinputlisting[caption={Сценарий 1xN},
+  \lstinputlisting[caption={\\ Сценарий 1xN},
     label={lst:litmus-1xN}, captionpos=b,
     basicstyle=\footnotesize\ttfamily
   ]{src/litmus-1xN.txt}
@@ -367,7 +367,7 @@ Automaton, MADFA)~\cite{watson2010constructing}, уже не имеют
 состоящий из двух литмус-тестов (см.~листинг~\ref{lst:litmus-ex}),
 только эффекты SC- и TSO-моделей памяти объединены в одном тесте.
 
-\begin{minipage}[ht]{\textwidth}
+\begin{minipage}[ht]{\dimexpr\twless-\lmarg\relax}
   \centering
   \lstinputlisting[caption={Литмус-тест на четырёх потоках},
   label={lst:litmus-cmb}, captionpos=b]{src/litmus-cmb.txt}

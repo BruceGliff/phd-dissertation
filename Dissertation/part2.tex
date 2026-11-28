@@ -147,7 +147,7 @@ $P$ эквивалентен независимому вычислению чи�
 Листинг~\cref{lst:amocas-loop} демонстрирует реализацию атомарного
 счётчика AMOADD.D с помощью инструкции AMOCAS.D в архитектуре RV32.
 
-\begin{minipage}{\textwidth}
+\begin{minipage}{\dimexpr\twless-\lmarg\relax}
   \centering
   \lstinputlisting[caption={Реализация AMOADD через AMOCAS.},
   label={lst:amocas-loop}, captionpos=b]{src/amocas-loop.s}
