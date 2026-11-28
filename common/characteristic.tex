@@ -347,16 +347,13 @@ SAT-решатель~\cite{de2008z3} определяет, существует 
 {%%% Реализация пакетом biblatex через движок biber
   \begin{refsection}[bl-author, bl-registered]
     % Это refsection=1.
-    % Процитированные здесь работы:
-    %  * подсчитываются, для автоматического составления фразы
-    % "Основные результаты ..."
-    %  * попадают в авторскую библиографию, при usefootcite==0 и
-    % стиле `\insertbiblioauthor` или `\insertbiblioauthorgrouped`
-    %  * нумеруются там в зависимости от порядка команд
-    % `\printbibliography` в этом разделе.
-    %  * при использовании `\insertbiblioauthorgrouped`, порядок
-    % команд `\printbibliography` в нём должен быть тем же (см.
-    % biblio/biblatex.tex)
+    % Он существует исключительно для подсчёта публикаций автора:
+    % `\nocite{*}' и невидимые команды `\printbibliography'
+    % (env=count..., section=1) ничего не печатают и только заполняют
+    % счётчики `\value{citeauthor*}' и `\value{citeregistered}'.
+    % Текст с командами `\cite' ниже находится вне этого refsection
+    % (в refsection=0), поэтому номера ссылок там совпадают с видимой
+    % библиографией и ссылки работают.
     %
     % Невидимый библиографический список для подсчёта количества публикаций:
     \phantom{\printbibliography[heading=nobibheading, section=1,
@@ -384,54 +381,53 @@ SAT-решатель~\cite{de2008z3} определяет, существует 
 
     %
     \nocite{*}%
-    %
-
-    {\publications}. Основные результаты по теме диссертации изложены
-    в~\arabic{citeauthor}~печатных изданиях,
-    \arabic{citeauthorvak} из которых изданы в журналах, входящих в
-    Перечень рецензируемых научных изданий, в которых должны быть
-    опубликованы основные научные результаты диссертаций на соискание
-    ученой степени кандидата наук, на соискание ученой степени
-    доктора наук, представляемых к защите в диссертационные советы
-    МФТИ~\cite{sitito_1, sitito_2}%
-    \ifnum \value{citeauthorscopuswos}>0%
-    , \arabic{citeauthorscopuswos} "--- в~периодических научных
-    журналах, индексируемых Web of~Science и Scopus%
-    \fi%
-    \ifnum \value{citeauthorconf}>0%
-    , \arabic{citeauthorconf} в~тезисах докладов~\cite{mipt68}.
-    \else%
-    .
-    \fi%
-    \ifnum \value{citeregistered}=1%
-    \ifnum \value{citeauthorpatent}=1%
-    Зарегистрирован \arabic{citeauthorpatent} патент.
-    \fi%
-    \ifnum \value{citeauthorprogram}=1%
-    Зарегистрирована \arabic{citeauthorprogram} программа для ЭВМ.
-    \fi%
-    \fi%
-    \ifnum \value{citeregistered}>1%
-    Зарегистрированы\ %
-    \ifnum \value{citeauthorpatent}>0%
-    \formbytotal{citeauthorpatent}{патент}{}{а}{}%
-    \ifnum \value{citeauthorprogram}=0 . \else \ и~\fi%
-    \fi%
-    \ifnum \value{citeauthorprogram}>0%
-    \formbytotal{citeauthorprogram}{программ}{а}{ы}{} для ЭВМ.
-    \fi%
-    \fi%
-    % К публикациям, в которых излагаются основные научные результаты
-    % диссертации на соискание учёной
-    % степени, в рецензируемых изданиях приравниваются патенты на
-    % изобретения, патенты (свидетельства) на
-    % полезную модель, патенты на промышленный образец, патенты на
-    % селекционные достижения, свидетельства
-    % на программу для электронных вычислительных машин, базу данных,
-    % топологию интегральных микросхем,
-    % зарегистрированные в установленном порядке.(в ред.
-    % Постановления Правительства РФ от 21.04.2016 N 335)
   \end{refsection}%
+  %
+  {\publications}. Основные результаты по теме диссертации изложены
+  в~\arabic{citeauthor}~печатных изданиях,
+  \arabic{citeauthorvak} из которых изданы в журналах, входящих в
+  Перечень рецензируемых научных изданий, в которых должны быть
+  опубликованы основные научные результаты диссертаций на соискание
+  ученой степени кандидата наук, на соискание ученой степени
+  доктора наук, представляемых к защите в диссертационные советы
+  МФТИ~\cite{sitito_1, sitito_2}%
+  \ifnum \value{citeauthorscopuswos}>0%
+  , \arabic{citeauthorscopuswos} "--- в~периодических научных
+  журналах, индексируемых Web of~Science и Scopus%
+  \fi%
+  \ifnum \value{citeauthorconf}>0%
+  , \arabic{citeauthorconf} в~тезисах докладов~\cite{mipt68}.
+  \else%
+  .
+  \fi%
+  \ifnum \value{citeregistered}=1%
+  \ifnum \value{citeauthorpatent}=1%
+  Зарегистрирован \arabic{citeauthorpatent} патент.
+  \fi%
+  \ifnum \value{citeauthorprogram}=1%
+  Зарегистрирована \arabic{citeauthorprogram} программа для ЭВМ.
+  \fi%
+  \fi%
+  \ifnum \value{citeregistered}>1%
+  Зарегистрированы\ %
+  \ifnum \value{citeauthorpatent}>0%
+  \formbytotal{citeauthorpatent}{патент}{}{а}{}%
+  \ifnum \value{citeauthorprogram}=0 . \else \ и~\fi%
+  \fi%
+  \ifnum \value{citeauthorprogram}>0%
+  \formbytotal{citeauthorprogram}{программ}{а}{ы}{} для ЭВМ.
+  \fi%
+  \fi%
+  % К публикациям, в которых излагаются основные научные результаты
+  % диссертации на соискание учёной
+  % степени, в рецензируемых изданиях приравниваются патенты на
+  % изобретения, патенты (свидетельства) на
+  % полезную модель, патенты на промышленный образец, патенты на
+  % селекционные достижения, свидетельства
+  % на программу для электронных вычислительных машин, базу данных,
+  % топологию интегральных микросхем,
+  % зарегистрированные в установленном порядке.(в ред.
+  % Постановления Правительства РФ от 21.04.2016 N 335)
   \begin{refsection}[bl-author, bl-registered]
     % Это refsection=2.
     % Процитированные здесь работы:
