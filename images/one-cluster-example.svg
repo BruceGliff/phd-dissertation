@@ -24,16 +24,16 @@
   <text class="cluster" x="235" y="159" text-anchor="middle" style="fill:#2563eb">К1</text>
   <!-- Function 1 instructions -->
   <rect class="instruction" x="110" y="148" width="110" height="36" rx="6" stroke="#2563eb"/>
-  <text class="label" x="165" y="172" text-anchor="middle">Оп. (1, 1)</text>
+  <text class="label" x="165" y="172" text-anchor="middle">Оп. (1.1)</text>
   <rect class="instruction" x="110" y="208" width="110" height="36" rx="6" stroke="#2563eb"/>
-  <text class="label" x="165" y="232" text-anchor="middle">Оп. (1, 2)</text>
+  <text class="label" x="165" y="232" text-anchor="middle">Оп. (1.2)</text>
   <rect class="instruction" x="110" y="268" width="110" height="36" rx="6" stroke="#2563eb"/>
-  <text class="label" x="165" y="292" text-anchor="middle">Оп. (1, 3)</text>
+  <text class="label" x="165" y="292" text-anchor="middle">Оп. (1.3)</text>
   <!-- Function 2 instructions -->
   <rect class="instruction" x="252" y="148" width="110" height="36" rx="6" stroke="#2563eb"/>
-  <text class="label" x="307" y="172" text-anchor="middle">Оп. (2, 1)</text>
+  <text class="label" x="307" y="172" text-anchor="middle">Оп. (2.1)</text>
   <rect class="instruction" x="252" y="208" width="110" height="36" rx="6" stroke="#2563eb"/>
-  <text class="label" x="307" y="232" text-anchor="middle">Оп. (2, 2)</text>
+  <text class="label" x="307" y="232" text-anchor="middle">Оп. (2.2)</text>
   <rect class="instruction" x="252" y="268" width="110" height="36" rx="6" stroke="#2563eb"/>
-  <text class="label" x="307" y="292" text-anchor="middle">Оп. (2, 3)</text>
+  <text class="label" x="307" y="292" text-anchor="middle">Оп. (2.3)</text>
 </svg>
