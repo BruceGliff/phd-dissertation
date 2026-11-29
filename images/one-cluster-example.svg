@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="272" height="216" viewBox="100 99 272 216">
+  <style>
+    text{font-family:Arial,sans-serif;fill:#1e293b}
+    .function{fill:none;stroke:#94a3b8;stroke-width:2}
+    .title{font-size:18px;font-weight:700}
+    .instruction{fill:none;stroke-width:3}
+    .label{font-size:14px}
+    .cluster{font-size:12px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+  </style>
+  <!-- Function containers -->
+  <rect class="function" x="102" y="140" width="126" height="172" rx="12"/>
+  <rect class="function" x="244" y="140" width="126" height="172" rx="12"/>
+  <text class="title" x="165" y="118" text-anchor="middle">Функция 1</text>
+  <text class="title" x="307" y="118" text-anchor="middle">Функция 2</text>
+  <!-- Connections for the single cluster -->
+  <g fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M220 166 H235 V286"/>
+    <path d="M220 226 H235"/>
+    <path d="M220 286 H235"/>
+    <path d="M235 166 H252"/>
+    <path d="M235 226 H252"/>
+    <path d="M235 286 H252"/>
+  </g>
+  <text class="cluster" x="235" y="159" text-anchor="middle" style="fill:#2563eb">К1</text>
+  <!-- Function 1 instructions -->
+  <rect class="instruction" x="110" y="148" width="110" height="36" rx="6" stroke="#2563eb"/>
+  <text class="label" x="165" y="172" text-anchor="middle">Оп. (1, 1)</text>
+  <rect class="instruction" x="110" y="208" width="110" height="36" rx="6" stroke="#2563eb"/>
+  <text class="label" x="165" y="232" text-anchor="middle">Оп. (1, 2)</text>
+  <rect class="instruction" x="110" y="268" width="110" height="36" rx="6" stroke="#2563eb"/>
+  <text class="label" x="165" y="292" text-anchor="middle">Оп. (1, 3)</text>
+  <!-- Function 2 instructions -->
+  <rect class="instruction" x="252" y="148" width="110" height="36" rx="6" stroke="#2563eb"/>
+  <text class="label" x="307" y="172" text-anchor="middle">Оп. (2, 1)</text>
+  <rect class="instruction" x="252" y="208" width="110" height="36" rx="6" stroke="#2563eb"/>
+  <text class="label" x="307" y="232" text-anchor="middle">Оп. (2, 2)</text>
+  <rect class="instruction" x="252" y="268" width="110" height="36" rx="6" stroke="#2563eb"/>
+  <text class="label" x="307" y="292" text-anchor="middle">Оп. (2, 3)</text>
+</svg>
