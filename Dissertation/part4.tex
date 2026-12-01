@@ -72,12 +72,12 @@ $D$ — множество пар зависимых элементов.
 
 Для элемента $x$ в порядке $\pi \in L_P$ определим:
 \begin{itemize}
-  \item $V_\pi = \{x\} \cup \{y \mid \#_{\pi}(y) <
-    \#_{\pi}(x),\ \forall y \in \pi\}$ — множество вершин,
+  \item $V_\pi = \{x\} \cup \{y \in \pi \mid \#_{\pi}(y) <
+    \#_{\pi}(x)\}$ — множество вершин,
     находящихся ``левее'' элемента $x$;
-  \item $E_\pi = \{(b, a) \mid \{a, b\} \in D \text{ или } a <_p
-      b,\ \text{где } \#_{\pi}(a) < \#_{\pi}(b),\ \forall a,b \in
-    V_\pi\}$ — множество направленных рёбер ``справа налево'' между
+  \item $E_\pi = \{(b, a) \mid a,b \in V_\pi,\ \{a, b\} \in D \text{ или } a <_p
+    b,\ \#_{\pi}(a) < \#_{\pi}(b)\}$ -- множество направленных рёбер
+    ``справа налево'' между
     зависимыми элементами или элементами, связанными отношением порядка.
 \end{itemize}
 По построению граф $G_\pi = (V_\pi, E_\pi)$ является ориентированным
@@ -139,8 +139,8 @@ $\rho_{\alpha}(4) = \rho_{\beta}(4)$ и $\rho_{\gamma}(4) =
   \begin{equation}
     \begin{aligned}
       &V_{GLG} = \{ \rho_{\pi}(x) \mid (x, \pi) \in P \times L_P \}, \\
-      &E_{GLG} = \{ (\rho_{\pi}(x), \rho_{\pi}(y)) \mid (x, y) \in
-      E_\pi,\ \forall \pi \in L_P,\ \forall x, y \in P \}, \\
+      &E_{GLG} = \{ (\rho_{\pi}(x), \rho_{\pi}(y)) \mid \pi \in L_P,\ (x, y) \in
+      E_\pi \}, \\
       &GLG = (V_{GLG}, E_{GLG}).
     \end{aligned}
     \label{eq:sg_def}
@@ -324,7 +324,7 @@ $reg_{\alpha}(x) \equiv reg(\rho_{\alpha}(x))$. Так как никакая
 программы: все операции с памятью в многопоточной программе промаркированы.
 \begin{equation}
   \label{eq:verif-1st}
-  \forall x \in P\ \exists \alpha \in L_P \rightarrow
+  \forall x \in P\ \exists \alpha \in L_P \text{ такой, что }
   \rho_{\alpha}(x) \in \mathcal{M}.
 \end{equation}
 Если существует операция, для которой нет вершины в глобальном графе
@@ -611,7 +611,7 @@ TSO-модели рис.~\ref{fig:litmus-tso-program-graph}. Красное на
   состоящие только из операций с памятью, принадлежащих одному
   кластеру операций, будем называть \textbf{кластером состояний $C_{i}^{\pi}$}:
   \begin{equation}
-    \forall \pi\ \exists C_{i}^{\pi} = \{ \rho_{\pi}(x) \mid x \in C_{i}\}.
+    C_i^\pi = \{\rho_\pi(x) \mid x \in C_{i},\ \pi \in L_P \}
     \label{def:st_cluster}
   \end{equation}
 \end{definition}
