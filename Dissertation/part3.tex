@@ -159,7 +159,8 @@ $Eq(\pi, B)$ обозначает множество перестановок, �
   перестановка не нарушает ни одного отношения порядка.
 \end{proof}
 \begin{corollary}
-  $Eq(\tau, B^|) \in S_n$ и $[\tau]_D \in S_n\ \forall \tau \in S_n$.
+  $Eq(\tau, B^|) \subseteq S_n$ и $[\tau]_D \subseteq S_n\ \forall
+  \tau \in S_n$.
 \end{corollary}
 
 \begin{lemma}[Проекционная лемма для перестановок]
@@ -254,7 +255,8 @@ $Eq(\pi, B)$ обозначает множество перестановок, �
 В уравнении~\eqref{eq:B-indep} задано построение разбиений,
 относительно которых допускается перестановка элементов:
 \begin{equation}
-  B^| = \{ \{xy, yx\} \mid x, y \text{ -- независимые } \forall x, y \in Prog \}
+  B^| = \{ \{xy, yx\} \mid x, y \in Prog, \quad x \text{ и } y \text{ --
+  независимые } \}
   \label{eq:B-indep}
 \end{equation}
 
@@ -418,8 +420,8 @@ B^{|})}{=} 120$. Таким образом, $012 \stackrel{Eq(\pi, B)}{=} 120$,
     \EndIf
     \State $n \gets |\pi|$
     \State $\mathcal{B}(n) \gets \mathcal{B}(n) \cup \{\{xz,
-      zx\} \in B^{|} \mid \forall z \in P,\ \forall x \mid \{xy, yx\}
-    \in \mathcal{B}(n-1)\}$\label{alg:line:fillB_1}
+      zx\} \in B^{|} \mid x,z \in P,\, \{xy, yx\} \in
+    \mathcal{B}(n-1)\}$\label{alg:line:fillB_1}
     \ForAll{$x \in \min(P) \mid \{xy, yx\} \not \in
     \mathcal{B}(n-1)$}\label{alg:line:traverse}
     \State \Call{Process}{$ctx$, $\pi$, $x$} \Comment{Обработка
