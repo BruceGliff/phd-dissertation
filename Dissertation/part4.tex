@@ -135,7 +135,7 @@ $\rho_{\alpha}(4) = \rho_{\beta}(4)$ и $\rho_{\gamma}(4) =
 \begin{definition}
   \textbf{Глобальным графом линеаризаций} $GLG$ (global linearization
   graph) называется
-  ориентированный граф, построенный по правилу~\ref{eq:sg_def}:
+  ориентированный граф, построенный по следующему правилу:
   \begin{equation}
     \begin{aligned}
       &V_{GLG} = \{ \rho_{\pi}(x) \mid (x, \pi) \in P \times L_P \}, \\
@@ -206,7 +206,7 @@ $\rho_{\alpha}(4) = \rho_{\beta}(4)$ и $\rho_{\gamma}(4) =
   $\tau$ перестановкой элементов из разбиения $B$. Тогда:
   \begin{subequations}
     \begin{align}
-      &\exists \{ab,ba\} \in B \mid ab \in \pi,\ ba \in \tau \text{ и
+      &\exists \{ab,ba\} \in B:\ ab \in \pi,\ ba \in \tau \text{ и
       выполняется} \label{eq:diff_order1} \\
       &\#_{\pi}(a) < \#_{\pi}(b) \text{ и } \#_{\tau}(b) <
       \#_{\tau}(a). \label{eq:diff_order2}
@@ -306,9 +306,9 @@ $P$ являются операции с памятью. Все операции
 \end{equation}
 
 Вершина глобального графа линеаризаций соответствует состоянию системы:
-$reg_{\alpha}(x) \equiv reg(\rho_{\alpha}(x))$. Так как никакая
+$reg_{\alpha}(x) = reg(\rho_{\alpha}(x))$. Так как никакая
 операция $W$ не изменяет регистры, то $\forall x \in W, \forall
-\alpha,\beta \in L_P \rightarrow reg_{\alpha}(x) = reg_{\beta}(x)$.
+\alpha,\beta \in L_P:\ reg_{\alpha}(x) = reg_{\beta}(x)$.
 Аналогично для операций $F$.
 
 \begin{definition}
@@ -336,8 +336,8 @@ $reg_{\alpha}(x) \equiv reg(\rho_{\alpha}(x))$. Так как никакая
 покрывающее все маркированные вершины графа.
 \begin{align}
   \label{eq:verif-2nd}
-  & visited = \{\text{bfs}(l) \mid \forall l \text{ —
-    исток},\ \forall \rho \in \text{bfs}(l) \rightarrow \rho \in
+  & visited = \{\text{bfs}(l) \mid l \text{ —
+    исток},\ \forall \rho \in \text{bfs}(l):\ \rho \in
   \mathcal{M}\}, \nonumber \\
   & \text{исполнение программы корректно, если } op(visited) = P.
 \end{align}
@@ -352,7 +352,7 @@ $reg_{\alpha}(x) \equiv reg(\rho_{\alpha}(x))$. Так как никакая
 \end{lemma}
 
 \begin{proof}
-  $\forall x \in P \rightarrow \exists \rho_{\alpha}(x) \in visited$.
+  $\forall x \in P:\ \exists \rho_{\alpha}(x) \in visited$.
   Это всегда можно сделать из условия~\ref{eq:verif-2nd}. Выберем
   такие $src = \{\rho_{\alpha}(x) \mid \rho_{\alpha}(x) \text{ —
   исток}\}$. Тогда построим линейный порядок по
@@ -370,10 +370,10 @@ $reg_{\alpha}(x) \equiv reg(\rho_{\alpha}(x))$. Так как никакая
       \State $\pi \gets \text{пустой порядок}$
       \ForAll{$l \in src$}
       \State $ops \gets \{op(\rho) \mid \rho \in
-      \mathcal{M},\ \forall \rho \in \text{bfs}(l)\}$
-      \Comment{$\forall x \in ops \rightarrow reg(x) \in trace$ из
+      \mathcal{M},\ \rho \in \text{bfs}(l)\}$
+      \Comment{$\forall x \in ops:\ reg(x) \in trace$ из
       условия~\ref{eq:verif-1st}}
-      \ForAll{$x \in ops \mid x \not \in \pi$}
+      \ForAll{$x \in ops:\ x \not \in \pi$}
       \State $\pi.\text{add\_front}(x)$
       \EndFor
       \EndFor
@@ -553,10 +553,10 @@ TSO-модели рис.~\ref{fig:litmus-tso-program-graph}. Красное на
 \begin{subequations}
   \label{eq:clusters_properties}
   \begin{align}
-    \forall x \in U_i, \forall y \in U_j &\rightarrow \{xy, yx\} \in
+    \forall x \in U_i, \forall y \in U_j &:\ \{xy, yx\} \in
     B^{|}; \label{eq:clusters_in_equiv} \\
     \forall x \in U_i, \forall y \in U_j, \forall \pi \in L_P
-    &\rightarrow (\rho_\pi(x), \rho_\pi(y)) \not \in E_{GLG}.
+    &:\ (\rho_\pi(x), \rho_\pi(y)) \not \in E_{GLG}.
     \label{eq:clusters_in_sg}
   \end{align}
 \end{subequations}
@@ -564,7 +564,7 @@ TSO-модели рис.~\ref{fig:litmus-tso-program-graph}. Красное на
 \begin{proof}[Доказательство свойства~\ref{eq:clusters_in_equiv}]
   Для любых двух компонент связности $U_i$ и $U_j$ не существует
   ребра между элементами множеств $U_i$ и $U_j$: $\forall x \in U_i,
-  \forall y \in U_j \rightarrow (x, y) \not \in E$.
+  \forall y \in U_j:\ (x, y) \not \in E$.
 
   Тогда между элементами $x$ и $y$ нет ребра порядка: $(x, y) \not
   \in E_{order}$ и $(y, x) \not \in E_{order}$, следовательно,
@@ -582,7 +582,7 @@ TSO-модели рис.~\ref{fig:litmus-tso-program-graph}. Красное на
   Для любого линейного порядка $\pi$ не существует ребра в графе
   состояний между путями, построенными из элементов разных компонент
   связности $U_i$ и $U_j$: $\forall x \in U_i, \forall y \in U_j,
-  \forall \pi \in L_P \rightarrow (\rho_\pi(x), \rho_\pi(y)) \not \in E_{GLG}$.
+  \forall \pi \in L_P:\ (\rho_\pi(x), \rho_\pi(y)) \not \in E_{GLG}$.
 
   Как следует из свойства~\ref{eq:clusters_in_equiv}, между любыми
   элементами из разных компонент связности нет ребра порядка и нет
@@ -621,7 +621,7 @@ TSO-модели рис.~\ref{fig:litmus-tso-program-graph}. Красное на
 $C_i^\pi$ (см. формулу~\ref{eq:state_cluster_property}):
 \begin{equation}
   \label{eq:state_cluster_property}
-  \forall C_i^\pi\ \forall s \in C_i^\pi \rightarrow \text{bfs}(s)
+  \forall C_i^\pi\ \forall s \in C_i^\pi:\ \text{bfs}(s)
   \subseteq C_i^\pi.
 \end{equation}
 То есть все вершины кластера состояний достижимы алгоритмом обхода в
@@ -829,7 +829,7 @@ $\rho_{\beta}(1) = \rho_{\alpha}(1)$, что противоречит исход
 
 Зададим множество всех кластеров операций: $C = \{C_i\}$. Зададим
 множество всех кластеров состояний для данного кластера операций:
-$S_i = S(C_i) = \{C_i^{\pi} \mid \forall \pi \in L_P\}$.
+$S_i = S(C_i) = \{C_i^{\pi} \mid \pi \in L_P\}$.
 
 \begin{definition}
   \label{eq:executed_st_cl}
@@ -867,7 +867,7 @@ $S_i = S(C_i) = \{C_i^{\pi} \mid \forall \pi \in L_P\}$.
 
 \begin{proof}
   Из выполнения кластеризованного условия корректности следует, что
-  $\forall C_i \in C \rightarrow \exists C_i^\pi \in S_i \mid C_i^\pi
+  $\forall C_i \in C:\ \exists C_i^\pi \in S_i:\ C_i^\pi
   \subseteq \mathcal{M}$.
 
   Для каждого $C_i$ зафиксируем такой маркированный кластер состояний
@@ -882,7 +882,7 @@ $S_i = S(C_i) = \{C_i^{\pi} \mid \forall \pi \in L_P\}$.
   \end{equation}
 
   Для множества $visited$ верно, что $\forall \rho \in visited
-  \rightarrow \rho \in \mathcal{M}$, а так как $\bigcup\limits_{C_i
+  :\ \rho \in \mathcal{M}$, а так как $\bigcup\limits_{C_i
   \in C}{C_i} = P$, то $op(visited) = P$. Следовательно, верно второе
   условие корректности.
 \end{proof}
@@ -946,7 +946,7 @@ $s \in \mathcal{S}$ (см.~формулу~\ref{eq:executed_st_cl}).
 Пусть всего многопоточная программа была исполнена $N$ раз. Тогда
 выполнено условие~\ref{eq:saturation_condi}:
 \begin{equation}
-  \forall C_i \in C \rightarrow \sum_{C_i^\pi \in S_i}{cnt(C_i^\pi)} = N.
+  \forall C_i \in C:\ \sum_{C_i^\pi \in S_i}{cnt(C_i^\pi)} = N.
   \label{eq:saturation_condi}
 \end{equation}
 
@@ -980,7 +980,7 @@ $s \in \mathcal{S}$ (см.~формулу~\ref{eq:executed_st_cl}).
       \item Однако если существует такой кортеж кластеров состояний,
         который был маркирован существенно меньше раз ($\exists A
           \subseteq C \, \exists s \in
-          \mathcal{S}(A) \mid \forall c \in \mathcal{S}(A) \rightarrow
+          \mathcal{S}(A):\ \forall c \in \mathcal{S}(A):\
         cnt(s) \ll cnt(c)$), то это может указывать на эффект модели памяти.
     \end{itemize}
 \end{itemize}

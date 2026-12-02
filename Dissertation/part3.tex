@@ -130,7 +130,7 @@ $Eq(\pi, B)$ обозначает множество перестановок, �
   \item $I = (A \times A) \setminus D$ -- отношение независимости;
   \item $\equiv_D$ -- отношение эквивалентности слов, класс
     $[\tau]_D$ -- трасса слова $\tau$;
-  \item $B^{|} = \{\{ab, ba\} \mid \forall \{a, b\} \in I \}$ --
+  \item $B^{|} = \{\{ab, ba\} \mid \{a, b\} \in I \}$ --
     шаблоны допустимых соседних перестановок, $Eq(\tau, B^|)$ --
     класс эквивалентности $\tau$ по последовательному применению
     этих перестановок.
@@ -159,8 +159,8 @@ $Eq(\pi, B)$ обозначает множество перестановок, �
   перестановка не нарушает ни одного отношения порядка.
 \end{proof}
 \begin{corollary}
-  $Eq(\tau, B^|) \subseteq S_n$ и $[\tau]_D \subseteq S_n\ \forall
-  \tau \in S_n$.
+  $\forall \tau \in S_n:\ Eq(\tau, B^|) \subseteq S_n$ и $[\tau]_D
+  \subseteq S_n$.
 \end{corollary}
 
 \begin{lemma}[Проекционная лемма для перестановок]
@@ -191,7 +191,7 @@ $Eq(\pi, B)$ обозначает множество перестановок, �
   \begin{enumerate}
     \item $\tau$ и $\theta$ лежат в одной трассе: $\tau \equiv_D \theta$;
     \item $\tau$ и $\theta$ -- $B^|$ эквивалентны, где $B^| =
-      \{\{ab, ba\} \mid \forall \{a, b\} \in I \}$
+      \{\{ab, ba\} \mid \{a, b\} \in I \}$
     \item для каждой пары $\{a, b\} \in D$ проекции $\tau$ и
       $\theta$ на $\{a, b\}$ совпадают: $\pi_{a, b}(\tau) = \pi_{a,
       b}(\theta)$.
@@ -222,7 +222,7 @@ $Eq(\pi, B)$ обозначает множество перестановок, �
   перестановок~\ref{lm:proj_lemma}.
 
   Таким образом, ограничение трассовой эквивалентности совпадает с
-  ограничением $B^∣$-эквивалентности на $S_n$.
+  ограничением $B^|$-эквивалентности на $S_n$.
   Что и требовалось доказать.
 \end{proof}
 
@@ -302,7 +302,7 @@ $Eq(\pi, B)$ обозначает множество перестановок, �
     \EndIf
     \State $n \gets |\pi|$
     \State $\mathcal{B}(n) \gets \emptyset$
-    \ForAll{$\forall x \in \min(P) \mid \{xy, yx\} \not \in
+    \ForAll{$x \in \min(P):\ \{xy, yx\} \not \in
     \mathcal{B}(n-1)$} \label{alg:line:l5}
     \State \Call{Process}{$ctx$, $\pi$, $x$} \Comment{Обработка
     элемента множества}
@@ -372,7 +372,7 @@ B^{|})}{=} 120$. Таким образом, $012 \stackrel{Eq(\pi, B)}{=} 120$,
 
 \begin{proof}
   Пусть $\tau = \pi x \mathrm{Y} \gamma$ — линейный порядок, такой
-  что $\forall y \in \mathrm{Y} \rightarrow \{xy, yx\} \in B^|$.
+  что $\forall y \in \mathrm{Y}:\ \{xy, yx\} \in B^|$.
 
   \begin{align}
     \tau & = \pi \pmb{xy} \mathrm{Y}^{'} \gamma
@@ -422,7 +422,7 @@ B^{|})}{=} 120$. Таким образом, $012 \stackrel{Eq(\pi, B)}{=} 120$,
     \State $\mathcal{B}(n) \gets \mathcal{B}(n) \cup \{\{xz,
       zx\} \in B^{|} \mid x,z \in P,\, \{xy, yx\} \in
     \mathcal{B}(n-1)\}$\label{alg:line:fillB_1}
-    \ForAll{$x \in \min(P) \mid \{xy, yx\} \not \in
+    \ForAll{$x \in \min(P):\ \{xy, yx\} \not \in
     \mathcal{B}(n-1)$}\label{alg:line:traverse}
     \State \Call{Process}{$ctx$, $\pi$, $x$} \Comment{Обработка
     элемента множества}
@@ -459,8 +459,8 @@ $R = S_n \setminus L$.
   И все элементы подпорядка $\gamma$ независимы и неупорядоченны с $b$:
   \begin{equation}
     \begin{aligned}
-      \forall g \in \gamma \rightarrow \{bg, gb\} \in B^| \\
-      \nexists g \in \gamma \mid b <_P g
+      \forall g \in \gamma:\ \{bg, gb\} \in B^| \\
+      \nexists g \in \gamma:\ b <_P g
     \end{aligned}
     \label{eq:gInGamma}
   \end{equation}
@@ -477,7 +477,7 @@ $R = S_n \setminus L$.
   $\mathcal{B}((k+1)-1)$ будет
   выполнено~(см.~\eqref{eq:gInGamma}~и~строку~\ref{alg:line:fillB_2}):
   \begin{equation}
-    \{bg, gb\} \in \mathcal{B}((k+1)-1) \quad \forall g \in G
+    \forall g \in G:\ \{bg, gb\} \in \mathcal{B}((k+1)-1)
     \label{eq:bkp2m2}
   \end{equation}
 
@@ -486,12 +486,12 @@ $R = S_n \setminus L$.
   следующий шаг $k+1$ с префиксом $\alpha g_1$.
   Тогда~(см.~\eqref{eq:gInGamma},~\eqref{eq:bkp2m2}~и~строку~\ref{alg:line:fillB_1})
   \begin{equation}
-    \{bg, gb\} \in \mathcal{B}(k+1) \quad \forall g \in \gamma
+    \forall g \in \gamma:\ \{bg, gb\} \in \mathcal{B}(k+1)
     \label{eq:bkp2m1}
   \end{equation}
 
-  Утверждение: $\forall i \mid 1 \leq i \leq |\gamma|$ выполнено
-  $\{bg, gb\} \in \mathcal{B}(k+i)$ $\forall g \in \gamma$.
+  Утверждение: $\forall i:\ 1 \leq i \leq |\gamma|,\ \forall g \in
+  \gamma$ выполнено $\{bg, gb\} \in \mathcal{B}(k+i)$.
 
   \noindent
   Для $i = 1$~-- выполнено~(см.~\eqref{eq:bkp2m1}).
@@ -501,7 +501,7 @@ $R = S_n \setminus L$.
   \begin{equation}
     \begin{aligned}
       &\text{префикс } \alpha g_1 \dots g_i g_{i+1} \text{ -- был построен,} \\
-      &\{bg, gb\} \in \mathcal{B}((k+i) + 1 - 1) \quad \forall g \in \gamma
+      &\forall g \in \gamma:\ \{bg, gb\} \in \mathcal{B}((k+i) + 1 - 1)
       \Rightarrow \\
       &\{bg_{i+1}, g_{i+1}b\} \in \mathcal{B}(k+(i+1)-1) \Rightarrow \\
       &\text{условие~\eqref{eq:gInGamma}~и~строка~\ref{alg:line:fillB_1}}
@@ -541,7 +541,7 @@ $R = S_n \setminus L$.
   Для этого шага верно: \(G \in \min(P)\) и \(\{bg, gb\} \in \mathcal{B}(k-1)\)
   (см.~\eqref{eq:allginb}), следовательно
   \begin{equation}
-    \alpha b g \mathellipsis \in R \quad \forall g \in G
+    \forall g \in G:\ \alpha b g \mathellipsis \in R
     \quad \text{(см.~строку~\ref{alg:line:traverse})}
     \label{eq:gammab}
   \end{equation}
@@ -587,7 +587,7 @@ $R = S_n \setminus L$.
   \begin{equation}
     \begin{aligned}
       \text{Если } &\tau \in R \text{, то } \\
-      &\exists k \mid \tau = \alpha ab \beta \text{ и } |\alpha| = k, \\
+      &\exists k:\ \tau = \alpha ab \beta \text{ и } |\alpha| = k, \\
       &\text{ префикс } \alpha ba \text{ был обработан, } \\
       &\{ab, ba\} \in B^{|}.
     \end{aligned}
@@ -761,7 +761,7 @@ $q_{<i} \rightarrow 0$, и, используя
   \item $Q, W, E \subset P$;
   \item $a \in P$;
   \item $Q \cap W \cap E \cap \{a\} = \emptyset$;
-  \item $\forall x \in W \mid \{x, a\} \not \in D$.
+  \item $\forall x \in W:\ \{x, a\} \not \in D$.
 \end{enumerate}
 Тогда выполняются соотношения:
 \begin{equation}
@@ -890,14 +890,14 @@ $D^{*}$ по правилам~\eqref{eq:rules}.
     \If{$X = \emptyset$}  \label{alg:line:loop}
     \State \Return \Comment{Найден цикл}
     \EndIf
-    \If{$\{x, y\} \not \in D \mid \forall x \in X, \forall y \in P$}
+    \If{$\forall x \in X,\ \forall y \in P:\ \{x, y\} \not \in D$}
     \label{alg:line:orig_cond}
     \State \Call{ProcessSet}{$ctx$, $X$, $\pi$} \Comment{Обработка
     множества $X$}
     \State \Call{Traverse}{$P \setminus X$, $L$, $D$, $\pi
     \stackrel{add}{\longleftarrow} X$, $ctx$}
     \EndIf
-    \ForAll{$x \in X, y \in P \mid \{x, y\} \in D$}
+    \ForAll{$x \in X, y \in P:\ \{x, y\} \in D$}
     \State $D^{*} \gets D \setminus \{x, y\}$ \label{alg:line:delD}
     \State $P^{\rightarrow} \gets P \cup (x <_{p} y)$
     \label{alg:line:pright}
@@ -924,7 +924,7 @@ $D^{*}$ по правилам~\eqref{eq:rules}.
     \label{alg:new-cond}
     \begin{algorithmic}[1]
       \setcounter{ALG@line}{8-1}
-      \ForAll{$x \in X$ такие, что $\{x, y\} \notin D \quad \forall y \in P$}
+      \ForAll{$x \in X, y \in P:\ \{x, y\} \notin D$}
       \State \Call{Process}{$ctx$, $x$, $\pi$} \Comment{Обработка элемента $x$}
       \State \Call{Traverse}{$P \setminus \{x\}$, $L$, $D$, $\pi
       x$, $ctx$}
@@ -942,7 +942,7 @@ $D^{*}$ по правилам~\eqref{eq:rules}.
 
   \noindent
   Докажем, что $L_1 \subseteq L_2$.
-  Пусть это неверно и $\exists \pi \in L_1 \mid \pi \notin L_2$.
+  Пусть это неверно и $\exists \pi \in L_1:\ \pi \notin L_2$.
   Выберем порядок $\tau \in L_2$ с наибольшей длиной общего префикса
   с порядком $\pi$:
   \begin{equation}
@@ -959,21 +959,21 @@ $D^{*}$ по правилам~\eqref{eq:rules}.
   построен топологической сортировкой, то $a \in X$.
 
   Шаг 1.
-  Пусть $\{a, y\} \notin D \quad \forall y \in P$, тогда префикс
+  Пусть $\forall y \in P:\ \{a, y\} \notin D$, тогда префикс
   $\gamma a$ будет рассмотрен в алгоритме обработки минимальных
   элементов по одному.
   Следовательно, предположение, что $\gamma$ -- это наибольший общий
   префикс, неверно, так как существует общий префикс $\gamma a$.
 
   Шаг 2.
-  Пусть $\exists y \in P \mid \{a, y\} \in D$, тогда на
+  Пусть $\exists y \in P:\ \{a, y\} \in D$, тогда на
   строках~\ref{alg:line:pright}~и~\ref{alg:line:pleft} строятся
   частично упорядоченные множества, в которых явно задан порядок
   между $a$ и $y$.
   Выберем следующий вызов рекурсии с множеством $P^{\rightarrow}$ или
   $P^{\leftarrow}$ так, чтобы было выполнено условие $a <_P y$.
   Выбор такого множества сохранит условие $a \in \min(P)$.
-  Повторим шаг~2 до тех пор, пока $\nexists y \in P \mid \{a, y\}
+  Повторим шаг~2 до тех пор, пока $\nexists y \in P:\ \{a, y\}
   \in D$ (мощность множества $D$ при каждом таком рекурсивном вызове
   строго убывает на строке~\ref{alg:line:delD}).
   Тогда выполнено условие на шаге~1, в котором доказали противоречие.
@@ -996,7 +996,7 @@ $D^{*}$ по правилам~\eqref{eq:rules}.
     \label{alg:old-cond}
     \begin{algorithmic}[1]
       \setcounter{ALG@line}{8-1}
-      \If{$\{x, y\} \notin D \mid \forall x \in X, \forall y \in P$}
+      \If{$\forall x \in X,\ \forall y \in P:\ \{x, y\} \notin D$}
       \State \Call{ProcessSet}{$ctx$, $X$, $\pi$} \Comment{Обработка
       множества $X$}
       \State \Call{Traverse}{$P \setminus X$, $L$, $D$, $\pi
@@ -1011,8 +1011,8 @@ $D^{*}$ по правилам~\eqref{eq:rules}.
   эквивалентности $Eq(\pi \chi, B^|)$.
 
   Множество $R$ (сокращённых порядков) дополняется префиксами
-  $\pi \chi_i \mid \forall \chi_i \neq \chi \in \mathrm{X}$.
-  Так как $\{xy, yx\} \in B^| \quad \forall \{x,y\} \in D$, то $\forall
+  $\{\pi \chi_i \mid \chi_i \in \mathrm{X},\ \chi_i \neq \chi\}$.
+  Так как $\forall \{x,y\} \in D:\ \{xy, yx\} \in B^|$, то $\forall
   \pi \chi_i \in R$ по лемме о перестановке последовательностей
   независимых элементов~\ref{lm:n-reorder} верно, что $\pi \chi_i
   \in Eq(\pi \chi, B^|)$. Таким образом, во множество $R$ попадают
@@ -1081,7 +1081,7 @@ $D^{*}$ по правилам~\eqref{eq:rules}.
 
 На строке~\ref{alg:line:X} алгоритма~\ref{alg:topo-dep} порядок
 элементов из множества минимальных $X$ не важен. Из условия $\forall
-x \in X, \forall y \in P \rightarrow \{x, y\} \not \in D$ следует,
+x \in X, \forall y \in P:\ \{x, y\} \not \in D$ следует,
 что $\{xy, yx\} \in B^{|}$. По формуле~\eqref{eq:one_eq_class} любые
 перестановки элементов из $X$ будут входить в один класс
 эквивалентных перестановок. В условиях верификации результата
@@ -1199,7 +1199,7 @@ x \in X, \forall y \in P \rightarrow \{x, y\} \not \in D$ следует,
 Разберём более детально отдельные шаги алгоритма на примере,
 представленном на рисунке~\ref{fig:detail-traversal-for-step2}. На
 втором шаге мы имеем частично упорядоченное множество, которое
-удовлетворяет условию $\forall x \in \min(P), y \in P \mid (x, y)
+удовлетворяет условию $\forall x \in \min(P), y \in P:\ (x, y)
 \not \in D$. Можно удалить минимальное множество $\min(P) = \{0\}$ из
 частично упорядоченного множества и перейти к шагу 2.1. Здесь снова
 выполняется условие, что никакие элементы минимального подмножества
@@ -1233,7 +1233,7 @@ $0~\rightarrow~1~\rightarrow~4$.
   \label{eq:ass}
 \end{equation}
 
-Возможны случаи, когда $\exists \{x, y\} \in D \mid x <_{p} y$, то
+Возможны случаи, когда $\exists \{x, y\} \in D:\ x <_{p} y$, то
 есть зависимые элементы уже обладают отношением порядка. В этом
 случае нет смысла строить $P^{\leftarrow} = P \cup (y <_{p} x)$, так
 как такое множество заведомо будет содержать цикл. Множество $D$
