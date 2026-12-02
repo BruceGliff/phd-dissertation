@@ -302,7 +302,7 @@ $Eq(\pi, B)$ обозначает множество перестановок, �
     \EndIf
     \State $n \gets |\pi|$
     \State $\mathcal{B}(n) \gets \emptyset$
-    \ForAll{$x \in \min(P):\ \{xy, yx\} \not \in
+    \ForAll{$x \in \min(P):\ \{xy, yx\} \notin
     \mathcal{B}(n-1)$} \label{alg:line:l5}
     \State \Call{Process}{$ctx$, $\pi$, $x$} \Comment{Обработка
     элемента множества}
@@ -422,7 +422,7 @@ B^{|})}{=} 120$. Таким образом, $012 \stackrel{Eq(\pi, B)}{=} 120$,
     \State $\mathcal{B}(n) \gets \mathcal{B}(n) \cup \{\{xz,
       zx\} \in B^{|} \mid x,z \in P,\, \{xy, yx\} \in
     \mathcal{B}(n-1)\}$\label{alg:line:fillB_1}
-    \ForAll{$x \in \min(P):\ \{xy, yx\} \not \in
+    \ForAll{$x \in \min(P):\ \{xy, yx\} \notin
     \mathcal{B}(n-1)$}\label{alg:line:traverse}
     \State \Call{Process}{$ctx$, $\pi$, $x$} \Comment{Обработка
     элемента множества}
@@ -500,7 +500,7 @@ $R = S_n \setminus L$.
   Пусть верно для $i$, докажем, что это верно и для $i+1$:
   \begin{equation}
     \begin{aligned}
-      &\text{префикс } \alpha g_1 \dots g_i g_{i+1} \text{ -- был построен,} \\
+      &\text{префикс } \alpha g_1 \ldots g_i g_{i+1} \text{ -- был построен,} \\
       &\forall g \in \gamma:\ \{bg, gb\} \in \mathcal{B}((k+i) + 1 - 1)
       \Rightarrow \\
       &\{bg_{i+1}, g_{i+1}b\} \in \mathcal{B}(k+(i+1)-1) \Rightarrow \\
@@ -520,7 +520,7 @@ $R = S_n \setminus L$.
   \begin{equation}
     \begin{aligned}
       &\text{Если } \alpha b \gamma \beta \in L \text{, то }
-      \alpha \gamma b \mathellipsis \in R
+      \alpha \gamma b \ldots \in R
     \end{aligned}
     \label{eq:bgamma}
   \end{equation}
@@ -541,7 +541,7 @@ $R = S_n \setminus L$.
   Для этого шага верно: \(G \in \min(P)\) и \(\{bg, gb\} \in \mathcal{B}(k-1)\)
   (см.~\eqref{eq:allginb}), следовательно
   \begin{equation}
-    \forall g \in G:\ \alpha b g \mathellipsis \in R
+    \forall g \in G:\ \alpha b g \ldots \in R
     \quad \text{(см.~строку~\ref{alg:line:traverse})}
     \label{eq:gammab}
   \end{equation}
@@ -550,9 +550,9 @@ $R = S_n \setminus L$.
   \begin{equation}
     \begin{aligned}
       &\tau = \alpha b \gamma \beta \in L \Rightarrow \alpha \gamma b
-      \mathellipsis \in R \quad \text{(см.~\eqref{eq:bgamma})}\\
+      \ldots \in R \quad \text{(см.~\eqref{eq:bgamma})}\\
       &\tau = \alpha \gamma b \beta \in L \Rightarrow \alpha b \gamma
-      \mathellipsis \in R \quad \text{(см.~\eqref{eq:gammab})}
+      \ldots \in R \quad \text{(см.~\eqref{eq:gammab})}
     \end{aligned}
     \label{eq:bggb}
   \end{equation}
@@ -761,7 +761,7 @@ $q_{<i} \rightarrow 0$, и, используя
   \item $Q, W, E \subset P$;
   \item $a \in P$;
   \item $Q \cap W \cap E \cap \{a\} = \emptyset$;
-  \item $\forall x \in W:\ \{x, a\} \not \in D$.
+  \item $\forall x \in W:\ \{x, a\} \notin D$.
 \end{enumerate}
 Тогда выполняются соотношения:
 \begin{equation}
@@ -890,7 +890,7 @@ $D^{*}$ по правилам~\eqref{eq:rules}.
     \If{$X = \emptyset$}  \label{alg:line:loop}
     \State \Return \Comment{Найден цикл}
     \EndIf
-    \If{$\forall x \in X,\ \forall y \in P:\ \{x, y\} \not \in D$}
+    \If{$\forall x \in X,\ \forall y \in P:\ \{x, y\} \notin D$}
     \label{alg:line:orig_cond}
     \State \Call{ProcessSet}{$ctx$, $X$, $\pi$} \Comment{Обработка
     множества $X$}
@@ -1081,7 +1081,7 @@ $D^{*}$ по правилам~\eqref{eq:rules}.
 
 На строке~\ref{alg:line:X} алгоритма~\ref{alg:topo-dep} порядок
 элементов из множества минимальных $X$ не важен. Из условия $\forall
-x \in X, \forall y \in P:\ \{x, y\} \not \in D$ следует,
+x \in X, \forall y \in P:\ \{x, y\} \notin D$ следует,
 что $\{xy, yx\} \in B^{|}$. По формуле~\eqref{eq:one_eq_class} любые
 перестановки элементов из $X$ будут входить в один класс
 эквивалентных перестановок. В условиях верификации результата
@@ -1200,7 +1200,7 @@ x \in X, \forall y \in P:\ \{x, y\} \not \in D$ следует,
 представленном на рисунке~\ref{fig:detail-traversal-for-step2}. На
 втором шаге мы имеем частично упорядоченное множество, которое
 удовлетворяет условию $\forall x \in \min(P), y \in P:\ (x, y)
-\not \in D$. Можно удалить минимальное множество $\min(P) = \{0\}$ из
+\notin D$. Можно удалить минимальное множество $\min(P) = \{0\}$ из
 частично упорядоченного множества и перейти к шагу 2.1. Здесь снова
 выполняется условие, что никакие элементы минимального подмножества
 $\min(P) = \{1, 4\}$ не имеют зависимых операций, поэтому можно

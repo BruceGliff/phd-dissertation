@@ -183,7 +183,7 @@ $\rho_{\alpha}(4) = \rho_{\beta}(4)$ и $\rho_{\gamma}(4) =
     \State $queue.\text{pop}()$
     \State $\rho.\text{push\_front}(u)$
     \For{$(u, v) \in E$}
-    \If{$v \not \in visited$}
+    \If{$v \notin visited$}
     \State $visited \gets visited \cup \{v\}$
     \State $queue.\text{push}(v)$
     \EndIf
@@ -213,14 +213,14 @@ $\rho_{\alpha}(4) = \rho_{\beta}(4)$ и $\rho_{\gamma}(4) =
     \end{align}
     \label{eq:diff_order}
   \end{subequations}
-  Из условия~\ref{eq:diff_order1} следует, что элементы $a,b \not \in
+  Из условия~\ref{eq:diff_order1} следует, что элементы $a,b \notin
   D$. Из условия~\ref{eq:diff_order2} следует, что между элементами
   $a,b$ нет отношения порядка.
 
   Пусть $b$ — это последняя вершина в порядке $\pi$. Тогда вершина
   $a$ недостижима из вершины $b$, так как между ними нет отношения
   порядка или зависимости. Следовательно
-  (см. формулы~\ref{eq:def_suborder},~\ref{eq:sg_def}), $a \not \in \pi$.
+  (см. формулы~\ref{eq:def_suborder},~\ref{eq:sg_def}), $a \notin \pi$.
   Аналогичные рассуждения верны для $b$ в $\tau$, поэтому пути
   $\pi,\tau$ не могут начинаться с вершин $a, b$.
 
@@ -373,7 +373,7 @@ $reg_{\alpha}(x) = reg(\rho_{\alpha}(x))$. Так как никакая
       \mathcal{M},\ \rho \in \text{bfs}(l)\}$
       \Comment{$\forall x \in ops:\ reg(x) \in trace$ из
       условия~\ref{eq:verif-1st}}
-      \ForAll{$x \in ops:\ x \not \in \pi$}
+      \ForAll{$x \in ops:\ x \notin \pi$}
       \State $\pi.\text{add\_front}(x)$
       \EndFor
       \EndFor
@@ -556,7 +556,7 @@ TSO-модели рис.~\ref{fig:litmus-tso-program-graph}. Красное на
     \forall x \in U_i, \forall y \in U_j &:\ \{xy, yx\} \in
     B^{|}; \label{eq:clusters_in_equiv} \\
     \forall x \in U_i, \forall y \in U_j, \forall \pi \in L_P
-    &:\ (\rho_\pi(x), \rho_\pi(y)) \not \in E_{GLG}.
+    &:\ (\rho_\pi(x), \rho_\pi(y)) \notin E_{GLG}.
     \label{eq:clusters_in_sg}
   \end{align}
 \end{subequations}
@@ -564,13 +564,13 @@ TSO-модели рис.~\ref{fig:litmus-tso-program-graph}. Красное на
 \begin{proof}[Доказательство свойства~\ref{eq:clusters_in_equiv}]
   Для любых двух компонент связности $U_i$ и $U_j$ не существует
   ребра между элементами множеств $U_i$ и $U_j$: $\forall x \in U_i,
-  \forall y \in U_j:\ (x, y) \not \in E$.
+  \forall y \in U_j:\ (x, y) \notin E$.
 
-  Тогда между элементами $x$ и $y$ нет ребра порядка: $(x, y) \not
-  \in E_{order}$ и $(y, x) \not \in E_{order}$, следовательно,
+  Тогда между элементами $x$ и $y$ нет ребра порядка: $(x, y) \notin
+  E_{order}$ и $(y, x) \notin E_{order}$, следовательно,
   существуют подпорядки $xy$ и $yx$ частично упорядоченного множества
   $P$. Кроме того, между элементами $x$ и $y$ нет ребра зависимости:
-  $\{x, y\} \not \in D$, следовательно, $\{xy, yx\} \in B^{|}$ по
+  $\{x, y\} \notin D$, следовательно, $\{xy, yx\} \in B^{|}$ по
   определению~\ref{def:dep}.
 
   Таким образом, два линейных порядка принадлежат одному классу
@@ -582,15 +582,15 @@ TSO-модели рис.~\ref{fig:litmus-tso-program-graph}. Красное на
   Для любого линейного порядка $\pi$ не существует ребра в графе
   состояний между путями, построенными из элементов разных компонент
   связности $U_i$ и $U_j$: $\forall x \in U_i, \forall y \in U_j,
-  \forall \pi \in L_P:\ (\rho_\pi(x), \rho_\pi(y)) \not \in E_{GLG}$.
+  \forall \pi \in L_P:\ (\rho_\pi(x), \rho_\pi(y)) \notin E_{GLG}$.
 
   Как следует из свойства~\ref{eq:clusters_in_equiv}, между любыми
   элементами из разных компонент связности нет ребра порядка и нет
-  ребра зависимости: $\{x, y\} \not \in D$, $(x, y) \not \in
-  E_{order}$ и $(y, x) \not \in E_{order}$ для всех $x \in U_i$, $y
+  ребра зависимости: $\{x, y\} \notin D$, $(x, y) \notin
+  E_{order}$ и $(y, x) \notin E_{order}$ для всех $x \in U_i$, $y
   \in U_j$. Следовательно, по построению глобального графа линеаризаций
   (см. формулы~\ref{eq:def_suborder},~\ref{eq:sg_def}) $(\rho_\pi(x),
-  \rho_\pi(y)) \not \in E_{GLG}$.
+  \rho_\pi(y)) \notin E_{GLG}$.
 
   Следовательно, в глобальном графе линеаризаций не существует
   подграфа, состоящего
@@ -717,7 +717,7 @@ $\rho_{\alpha}(2) = 12$. Поскольку это та же самая верш
 контексте порядка $\beta$, должно выполняться равенство
 $\rho_{\beta}(2) = \rho_{\alpha}(2) = 12$. Следовательно,
 $\rho_{\beta}(1) = \rho_{\alpha}(1)$, что противоречит исходному
-условию $1 \not \in \beta$. Таким образом, данная конфигурация
+условию $1 \notin \beta$. Таким образом, данная конфигурация
 действительно невозможна, а следовательно, все пути общего подграфа
 являются общими подпорядками рассматриваемых линейных порядков.
 
