@@ -879,8 +879,8 @@ $S_i = S(C_i) = \{C_i^{\pi} \mid \pi \in L_P\}$.
 
   Таким образом, сформируем множество
   \begin{equation}
-    visited = \{ \rho \in C_i^\pi \mid C_i^\pi \text{ --
-    маркированный},\ \forall C_i \in C \}.
+    visited = \bigcup\limits_{C_i \in C}\{ \rho \in C_i^\pi \mid
+    C_i^\pi \in S(C_i),\  C_i^\pi \text{ -- маркированный} \}.
   \end{equation}
 
   Для множества $visited$ верно, что $\forall \rho \in visited
