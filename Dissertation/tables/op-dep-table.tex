@@ -1,90 +1,121 @@
 \begin{table}[htbp]
   \centering
+  \small
   \caption{Список зависимых операций с памятью для
   программы~\ref{fig:example-prog}.}
-  \resizebox{\textwidth}{!}{%
-    \begin{tabular}{|l||l|}
-      \hline
-      \textbf{Операция с памятью} & \textbf{Список зависимых операций
-      с памятью} \\
-      \hline
-      \hline
-      $W03_{[y,y+2)}$ & $\{\,
-      R04_{[y,y+4)},\ W05_{[y,y+8)},\ W06_{[y,y+8)},\ R07_{[y,y+1)},\ \}$ \\
-      \hline
-      $W00_{[x,x+8)}$ & $\{\,
-      W01_{[x,x+4)},\ R02_{[x,x+8)},\ R10_{[x,x+8)},\ R22_{[x+2,x+4)},\ \}$
-      \\
-      \hline
-      $R04_{[y,y+4)}$ & $\{\,
-      W03_{[y,y+2)},\ W05_{[y,y+8)},\ W06_{[y,y+8)},\ R07_{[y,y+1)},\ \}$ \\
-      \hline
-      $W05_{[y,y+8)}$ & $\{\,
-      W03_{[y,y+2)},\ R04_{[y,y+4)},\ W06_{[y,y+8)},\ R07_{[y,y+1)},\ \}$ \\
-      \hline
-      $W01_{[x,x+4)}$ & $\{\,
-      W00_{[x,x+8)},\ R02_{[x,x+8)},\ R10_{[x,x+8)},\ W12_{[x+6,x+7)},\ W20_{[x+4,x+8)},\ R22_{[x+2,x+4)},\ \}$
-      \\
-      \hline
-      $W06_{[y,y+8)}$ & $\{\,
-      W03_{[y,y+2)},\ R04_{[y,y+4)},\ W05_{[y,y+8)},\ R07_{[y,y+1)},\ \}$ \\
-      \hline
-      $R02_{[x,x+8)}$ & $\{\,
-      W00_{[x,x+8)},\ W01_{[x,x+4)},\ R10_{[x,x+8)},\ W12_{[x+6,x+7)},\ W20_{[x+4,x+8)},\ R22_{[x+2,x+4)},\ \}$
-      \\
-      \hline
-      $R07_{[y,y+1)}$ & $\{\,
-      W03_{[y,y+2)},\ R04_{[y,y+4)},\ W05_{[y,y+8)},\ W06_{[y,y+8)},\ \}$ \\
-      \hline
-      \hline
-      $R13_{[z,z+2)}$ & $\{\,
-      R14_{[z,z+2)},\ W15_{[z,z+4)},\ W16_{[z+1,z+2)},\ W17_{[z,z+2)},\ \}$ \\
-      \hline
-      $R10_{[x,x+8)}$ & $\{\,
-      W00_{[x,x+8)},\ W01_{[x,x+4)},\ R02_{[x,x+8)},\ W12_{[x+6,x+7)},\ W20_{[x+4,x+8)},\ R22_{[x+2,x+4)},\ \}$
-      \\
-      \hline
-      $R14_{[z,z+2)}$ & $\{\,
-      R13_{[z,z+2)},\ W15_{[z,z+4)},\ W16_{[z+1,z+2)},\ W17_{[z,z+2)},\ \}$ \\
-      \hline
-      $W15_{[z,z+4)}$ & $\{\,
-      R13_{[z,z+2)},\ R14_{[z,z+2)},\ W16_{[z+1,z+2)},\ W17_{[z,z+2)},\ \}$ \\
-      \hline
-      $W12_{[x+6,x+7)}$ & $\{\,
-      W00_{[x,x+8)},\ R02_{[x,x+8)},\ R10_{[x,x+8)},\ W20_{[x+4,x+8)},\ \}$
-      \\
-      \hline
-      $W16_{[z+1,z+2)}$ & $\{\,
-      R13_{[z,z+2)},\ R14_{[z,z+2)},\ W15_{[z,z+4)},\ W17_{[z,z+2)},\ \}$ \\
-      \hline
-      $W17_{[z,z+2)}$ & $\{\,
-      R13_{[z,z+2)},\ R14_{[z,z+2)},\ W15_{[z,z+4)},\ W16_{[z+1,z+2)},\ \}$ \\
-      \hline
-      \hline
-      $R23_{[w,w+1)}$ & $\{\,
-      R24_{[w,w+1)},\ W25_{[w,w+4)},\ R26_{[w+2,w+4)},\ \}$ \\
-      \hline
-      $W20_{[x+4,x+8)}$ & $\{\,
-      W00_{[x,x+8)},\ R02_{[x,x+8)},\ R10_{[x,x+8)},\ \}$
-      \\
-      \hline
-      $R24_{[w,w+1)}$ & $\{\,
-      R23_{[w,w+1)},\ W25_{[w,w+4)},\ \}$ \\
-      \hline
-      $R22_{[x+2,x+4)}$ & $\{\,
-      W00_{[x,x+8)},\ W01_{[x,x+4)},\ R02_{[x,x+8)},\ R10_{[x,x+8)},\ \}$
-      \\
-      \hline
-      $W25_{[w,w+4)}$ & $\{\,
-      R23_{[w,w+1)},\ R24_{[w,w+1)},\ R26_{[w+2,w+4)},\ R27_{[w+2,w+3)},\ \}$ \\
-      \hline
-      $R26_{[w+2,w+4)}$ & $\{\,
-      W25_{[w,w+4)},\ R27_{[w+2,w+3)},\ \}$ \\
-      \hline
-      $R27_{[w+2,w+3)}$ & $\{\,
-      W25_{[w,w+4)},\ R26_{[w+2,w+4)},\ \}$ \\
-      \hline
-    \end{tabular}%
-  }
+  \begin{tabular}{|l| >{\raggedright\arraybackslash}p{11.5cm}|}
+    \hline
+    \textbf{Операция с памятью} & \textbf{Список зависимых операций
+    с памятью} \\
+    \hline
+    $W03_{[y,y+2)}$ & $\{\,
+    R04_{[y,y+4)},\allowbreak\ W05_{[y,y+8)},\allowbreak\ W06_{[y,y+8)},\allowbreak\ R07_{[y,y+1)},\allowbreak\ \}$
+    \\
+    \hline
+
+    $W00_{[x,x+8)}$ & $\{\,
+    W01_{[x,x+4)},\allowbreak\ R02_{[x,x+8)},\allowbreak\ R10_{[x,x+8)},\allowbreak\ R22_{[x+2,x+4)},\allowbreak\ \}$
+    \\
+    \hline
+
+    $R04_{[y,y+4)}$ & $\{\,
+    W03_{[y,y+2)},\allowbreak\ W05_{[y,y+8)},\allowbreak\ W06_{[y,y+8)},\allowbreak\ R07_{[y,y+1)},\allowbreak\ \}$
+    \\
+    \hline
+
+    $W05_{[y,y+8)}$ & $\{\,
+    W03_{[y,y+2)},\allowbreak\ R04_{[y,y+4)},\allowbreak\ W06_{[y,y+8)},\allowbreak\ R07_{[y,y+1)},\allowbreak\ \}$
+    \\
+    \hline
+
+    $W01_{[x,x+4)}$ & $\{\,
+    W00_{[x,x+8)},\allowbreak\ R02_{[x,x+8)},\allowbreak\ R10_{[x,x+8)},\allowbreak\ W12_{[x+6,x+7)},\allowbreak\ W20_{[x+4,x+8)},\allowbreak\ R22_{[x+2,x+4)},\allowbreak\ \}$
+    \\
+    \hline
+
+    $W06_{[y,y+8)}$ & $\{\,
+    W03_{[y,y+2)},\allowbreak\ R04_{[y,y+4)},\allowbreak\ W05_{[y,y+8)},\allowbreak\ R07_{[y,y+1)},\allowbreak\ \}$
+    \\
+    \hline
+
+    $R02_{[x,x+8)}$ & $\{\,
+    W00_{[x,x+8)},\allowbreak\ W01_{[x,x+4)},\allowbreak\ R10_{[x,x+8)},\allowbreak\ W12_{[x+6,x+7)},\allowbreak\ W20_{[x+4,x+8)},\allowbreak\ R22_{[x+2,x+4)},\allowbreak\ \}$
+    \\
+    \hline
+
+    $R07_{[y,y+1)}$ & $\{\,
+    W03_{[y,y+2)},\allowbreak\ R04_{[y,y+4)},\allowbreak\ W05_{[y,y+8)},\allowbreak\ W06_{[y,y+8)},\allowbreak\ \}$
+    \\
+    \hline
+    \hline
+
+    $R13_{[z,z+2)}$ & $\{\,
+    R14_{[z,z+2)},\allowbreak\ W15_{[z,z+4)},\allowbreak\ W16_{[z+1,z+2)},\allowbreak\ W17_{[z,z+2)},\allowbreak\ \}$
+    \\
+    \hline
+
+    $R10_{[x,x+8)}$ & $\{\,
+    W00_{[x,x+8)},\allowbreak\ W01_{[x,x+4)},\allowbreak\ R02_{[x,x+8)},\allowbreak\ W12_{[x+6,x+7)},\allowbreak\ W20_{[x+4,x+8)},\allowbreak\ R22_{[x+2,x+4)},\allowbreak\ \}$
+    \\
+    \hline
+
+    $R14_{[z,z+2)}$ & $\{\,
+    R13_{[z,z+2)},\allowbreak\ W15_{[z,z+4)},\allowbreak\ W16_{[z+1,z+2)},\allowbreak\ W17_{[z,z+2)},\allowbreak\ \}$
+    \\
+    \hline
+
+    $W15_{[z,z+4)}$ & $\{\,
+    R13_{[z,z+2)},\allowbreak\ R14_{[z,z+2)},\allowbreak\ W16_{[z+1,z+2)},\allowbreak\ W17_{[z,z+2)},\allowbreak\ \}$
+    \\
+    \hline
+
+    $W12_{[x+6,x+7)}$ & $\{\,
+    W00_{[x,x+8)},\allowbreak\ R02_{[x,x+8)},\allowbreak\ R10_{[x,x+8)},\allowbreak\ W20_{[x+4,x+8)},\allowbreak\ \}$
+    \\
+    \hline
+
+    $W16_{[z+1,z+2)}$ & $\{\,
+    R13_{[z,z+2)},\allowbreak\ R14_{[z,z+2)},\allowbreak\ W15_{[z,z+4)},\allowbreak\ W17_{[z,z+2)},\allowbreak\ \}$
+    \\
+    \hline
+
+    $W17_{[z,z+2)}$ & $\{\,
+    R13_{[z,z+2)},\allowbreak\ R14_{[z,z+2)},\allowbreak\ W15_{[z,z+4)},\allowbreak\ W16_{[z+1,z+2)},\allowbreak\ \}$
+    \\
+    \hline
+    \hline
+
+    $R23_{[w,w+1)}$ & $\{\,
+    R24_{[w,w+1)},\allowbreak\ W25_{[w,w+4)},\allowbreak\ R26_{[w+2,w+4)},\allowbreak\ \}$
+    \\
+    \hline
+
+    $W20_{[x+4,x+8)}$ & $\{\,
+    W00_{[x,x+8)},\allowbreak\ R02_{[x,x+8)},\allowbreak\ R10_{[x,x+8)},\allowbreak\ \}$
+    \\
+    \hline
+
+    $R24_{[w,w+1)}$ & $\{\,
+    R23_{[w,w+1)},\allowbreak\ W25_{[w,w+4)},\allowbreak\ \}$ \\
+    \hline
+
+    $R22_{[x+2,x+4)}$ & $\{\,
+    W00_{[x,x+8)},\allowbreak\ W01_{[x,x+4)},\allowbreak\ R02_{[x,x+8)},\allowbreak\ R10_{[x,x+8)},\allowbreak\ \}$
+    \\
+    \hline
+
+    $W25_{[w,w+4)}$ & $\{\,
+    R23_{[w,w+1)},\allowbreak\ R24_{[w,w+1)},\allowbreak\ R26_{[w+2,w+4)},\allowbreak\ R27_{[w+2,w+3)},\allowbreak\ \}$
+    \\
+    \hline
+
+    $R26_{[w+2,w+4)}$ & $\{\,
+    W25_{[w,w+4)},\allowbreak\ R27_{[w+2,w+3)},\allowbreak\ \}$ \\
+    \hline
+
+    $R27_{[w+2,w+3)}$ & $\{\,
+    W25_{[w,w+4)},\allowbreak\ R26_{[w+2,w+4)},\allowbreak\ \}$ \\
+    \hline
+  \end{tabular}
   \label{tab:dep-list}
 \end{table}
