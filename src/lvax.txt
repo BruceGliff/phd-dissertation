@@ -1,0 +1,13 @@
+RISCV SB+forwarding
+"RVWMO store buffer forwarding test"
+{
+0:x2=x; 0:x3=y;
+1:x2=x; 1:x3=y;
+}
+    P0          |    P1          ;
+    li t1,1     |    li t1,1     ;
+(a) sw t1,0(x2) |(e) sw t1,0(x3) ;
+(b) lw a0,0(x2) |(f) lw a2,0(x3) ;
+    fence r,r   |    fence r,r   ;
+(d) lw a1,0(x3) |(h) lw a3,0(x2) ;
+exists (0:a0=1 /\ 0:a1=0 /\ 1:a2=1 /\ 1:a3=0)
