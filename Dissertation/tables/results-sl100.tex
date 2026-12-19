@@ -1,66 +1,65 @@
-% Please add the following required packages to your document preamble:
-% \usepackage{multirow}
 \begin{table}[ht]
   \centering
   \small
-  \caption{Время анализа (мс) кластера многопоточной программы при $x=100$}
+  \caption{Время анализа (мс) кластера многопоточной программы при $x=50$}
   \label{tab:timesX100}
   \begin{tabular}{|c|l|>{\centering\arraybackslash}p{1.3cm}|>{\centering\arraybackslash}p{1.3cm}|>{\centering\arraybackslash}p{1.3cm}|>{\centering\arraybackslash}p{1.3cm}|}
     \hline
-    \textbf{\multirow{2}{*}{Количество ядер}} &
-    \multicolumn{1}{|c|}{\textbf{\multirow{2}{*}{Интенсивность взаимодействия}}}
-    & \multicolumn{4}{|c|}{\textbf{Количество операций на ядро}}
+    \textbf{\multirow{2}{*}{\makecell{Количество \\ ядер}}} &
+    \multicolumn{1}{c|}{\textbf{\multirow{2}{*}{\makecell{Интенсивность
+    \\ взаимодействия}}}}
+    & \multicolumn{4}{c|}{\textbf{Количество операций на ядро}}
     \\
-    & \multicolumn{1}{|c|}{}
-    & \multicolumn{1}{|c|}{\textbf{2}} & \multicolumn{1}{|c|}{\textbf{4}} &
-    \multicolumn{1}{|c|}{\textbf{8}} & \multicolumn{1}{|c|}{\textbf{16}} \\
+    \cline{3-6}
+    &
+    & \textbf{2} & \textbf{4} & \textbf{8} & \textbf{16} \\
     \hline
     \multirow{3}{*}{2}               & 0.4
-    & -                     & -                     & -
-    & -                      \\
+    & 0.746                  & 0.849                  & 1.363
+    & 2.082                   \\
     \cline{2-6}
     & 0.7
-    & -                     & -                     & -
-    & -                      \\
+    & 0.823                  & 0.965                  & 1.661
+    & 3.742                   \\
     \cline{2-6}
     & 1.0
-    & -                     & -                     & -
-    & -                      \\
+    & 0.721                  & 0.957                  & 2.666
+    & 13.917                  \\
     \hline
     \multirow{3}{*}{4}               & 0.4
-    & -                     & -                     & -
-    & -                      \\
+    & 1.448                  & 1.897                  & 4.827
+    & 21.633                  \\
     \cline{2-6}
     & 0.7
-    & -                     & -                     & -
-    & -                      \\
+    & 2.236                  & 9.688                  & 18.352
+    & 1\,702.0                \\
     \cline{2-6}
     & 1.0
-    & -                     & -                     & -
-    & -                      \\
+    & 3.467                  & 12.401                 & 163.589
+    & 7\,247.2                \\
     \hline
     \multirow{3}{*}{8}               & 0.4
-    & -                     & -                     & -
-    & -                      \\
+    & 3.346                  & 19.911                 & 5\,724.9
+    & 6\,958.6                \\
     \cline{2-6}
     & 0.7
-    & -                     & -                     & -
-    & -                      \\
+    & 4.654                  & 393.376                & 8\,901.1
+    & -                       \\
     \cline{2-6}
     & 1.0
-    & -                     & -                     & -
-    & -                      \\
+    & 357.171                & 1\,214.7               & -
+    & -                       \\
     \hline
     \multirow{3}{*}{16}              & 0.4
-    & -                     & -                     & -
-    & -                      \\
+    & 96.375                 & 3\,307.0               & -
+    & -                       \\
     \cline{2-6}
     & 0.7
-    & -                     & -                     & -
-    & -                      \\
+    & 2\,558.7               & 14\,215.7              & -
+    & -                       \\
     \cline{2-6}
     & 1.0
-    & -                     & -                     & -
+    & 4\,958.5               & -                      & -
     & - \\
     \hline
   \end{tabular}
