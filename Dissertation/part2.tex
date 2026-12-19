@@ -439,9 +439,8 @@ $\prec_p$ (см. раздел~\ref{sec:poset}).
     \EndIf
     \State $L \gets \emptyset$
     \ForAll{$x \in \min(P)$}
-    \State $r \gets$ \Call{Process}{$ctx$, $\pi$, $x$}
-    \Comment{Обработка элемента множества}
-    \If{$r == \text{Next}$}
+    \If{\Call{Process}{$ctx$, $\pi$, $x$} == Next} \Comment{Обработка
+    элемента множества}
     \State $L \gets L \cup$ \Call{Traverse}{$P \setminus \{x\}$, $\pi
     x$, $ctx$} \Comment{Продолжили
     обход в глубину}
@@ -482,7 +481,7 @@ $P \setminus \{x\}$ и дополненной перестановки $\pi x$. 
     \Require $x$ -- текущая проверяемая операция.
     \Ensure Результат обработки элементов.
     \Function{Process}{$ctx$, $\pi$, $x$}
-    \If{\Call{CheckAxioms}{$ctx$, $\pi x$} == True}
+    \If{\Call{CheckAxioms}{$ctx$, $\pi x$}}
     \State \Return Next \Comment{Продолжаем обход в глубину.}
     \Else
     \State \Return Breadth \Comment{Прерываем текущую ветвь обхода.}
@@ -757,7 +756,7 @@ $O(n!)$ для множеств без рёбер. В практически з�
     \Function{Process}{$ctx$, $\pi$, $x$}
     \State $trace \gets ctx.\text{trace}$ \Comment{Получено состояние
     программы}
-    \If{\Call{CheckAxioms}{$ctx$, $\pi x$} == True \textbf{and}
+    \If{\Call{CheckAxioms}{$ctx$, $\pi x$} \textbf{and}
     $reg_{\pi}(x) \in trace$}
     \State \Return Next \Comment{Продолжаем обход в глубину.}
     \Else

@@ -287,32 +287,33 @@ $Eq(\pi, B)$ обозначает множество перестановок, �
   \label{alg:topo-indep}
   \begin{algorithmic}[1]
     \Require $P$ -- частично упорядоченное множество.
-    \Require $L$ -- множество линейных порядков.
     \Require $B^{|}$ -- разбиение из независимых элементов.
     \Require $\mathcal{B} = \{B_n\}$, где $B_n$ -- множество из
     разбиений на $n$-ом шаге рекурсии. $\mathcal{B}(n) = B_n$
     \Require $\pi$ -- текущий линейный порядок.
     \Require $y$ -- вершина, обработанная на предыдущем шаге рекурсии.
     \Require $ctx$ -- контекст алгоритма обхода.
-    \Function{Traverse}{$P$, $L$, $B^{|}$, $\mathcal{B}$, $\pi$, $y$, $ctx$}
+    \Ensure $L$ -- множество линейных порядков.
+    \Function{Traverse}{$P$, $B^{|}$, $\mathcal{B}$, $\pi$, $y$, $ctx$}
     \If{$P = \emptyset$}
-    \State $L \gets \pi \cup L$ \Comment{Полностью построили
-    линейный порядок}
-    \State \Return
+    \State \Return $\{\pi\}$ \Comment{Линейный порядок
+    полностью построен}
     \EndIf
-    \State $n \gets |\pi|$
+    \State $L \gets \emptyset$, \; $n \gets |\pi|$
     \State $\mathcal{B}(n) \gets \emptyset$
     \ForAll{$x \in \min(P):\ \{xy, yx\} \notin
     \mathcal{B}(n-1)$} \label{alg:line:l5}
-    \State \Call{Process}{$ctx$, $\pi$, $x$} \Comment{Обработка
+    \If{\Call{Process}{$ctx$, $\pi$, $x$} == Next} \Comment{Обработка
     элемента множества}
-    \State \Call{Traverse}{$P \setminus \{x\}$, $L$, $B^{|}$,
+    \State $L \gets L \cup$ \Call{Traverse}{$P \setminus \{x\}$, $B^{|}$,
     $\mathcal{B}$, $\pi x$, $x$, $ctx$}
     \If{$\{xy, yx\} \in B^{|}$}
     \State $\mathcal{B}(n-1) \gets \{xy, yx\} \cup \mathcal{B}(n-1)$
     \label{alg:line:l9}
     \EndIf
+    \EndIf
     \EndFor
+    \State \Return $L$
     \EndFunction
   \end{algorithmic}
 \end{algorithm}
@@ -405,34 +406,35 @@ B^{|})}{=} 120$. Таким образом, $012 \stackrel{Eq(\pi, B)}{=} 120$,
   \label{alg:topo-indep-lookup}
   \begin{algorithmic}[1]
     \Require $P$ -- частично упорядоченное множество.
-    \Require $L$ -- множество линейных порядков.
     \Require $B^{|}$ -- разбиение из независимых элементов.
     \Require $\mathcal{B} = \{B_n\}$, где $B_n$ -- множество из
     разбиений на $n$-ом шаге рекурсии. $\mathcal{B}(n) = B_n$, $B_0 = \emptyset$
     \Require $\pi$ -- текущий линейный порядок.
     \Require $y$ -- вершина, обработанная на предыдущем шаге рекурсии.
     \Require $ctx$ -- контекст алгоритма обхода.
-    \Function{Traverse}{$P$, $L$, $B^{|}$, $\mathcal{B}$, $\pi$, $y$, $ctx$}
+    \Ensure $L$ -- множество линейных порядков.
+    \Function{Traverse}{$P$, $B^{|}$, $\mathcal{B}$, $\pi$, $y$, $ctx$}
     \If{$P = \emptyset$}
-    \State $L \gets \pi \cup L$ \Comment{Полностью построили
-    линейный порядок}
-    \State \Return
+    \State \Return $\{\pi\}$ \Comment{Линейный порядок
+    полностью построен}
     \EndIf
-    \State $n \gets |\pi|$
+    \State $L \gets \emptyset$, \; $n \gets |\pi|$
     \State $\mathcal{B}(n) \gets \mathcal{B}(n) \cup \{\{xz,
       zx\} \in B^{|} \mid x,z \in P,\, \{xy, yx\} \in
     \mathcal{B}(n-1)\}$\label{alg:line:fillB_1}
     \ForAll{$x \in \min(P):\ \{xy, yx\} \notin
     \mathcal{B}(n-1)$}\label{alg:line:traverse}
-    \State \Call{Process}{$ctx$, $\pi$, $x$} \Comment{Обработка
+    \If{\Call{Process}{$ctx$, $\pi$, $x$} == Next} \Comment{Обработка
     элемента множества}
-    \State \Call{Traverse}{$P \setminus \{x\}$, $L$, $B^{|}$,
+    \State $L \gets L \cup$ \Call{Traverse}{$P \setminus \{x\}$, $B^{|}$,
     $\mathcal{B}$, $\pi x$, $x$, $ctx$}
     \If{$\{xy, yx\} \in B^{|}$}
     \State $\mathcal{B}(n-1) \gets \{xy, yx\} \cup
     \mathcal{B}(n-1)$\label{alg:line:fillB_2}
     \EndIf
+    \EndIf
     \EndFor
+    \State \Return $L$
     \EndFunction
   \end{algorithmic}
 \end{algorithm}
@@ -876,26 +878,28 @@ $D^{*}$ по правилам~\eqref{eq:rules}.
   \label{alg:topo-dep}
   \begin{algorithmic}[1]
     \Require $P$ -- частично упорядоченное множество.
-    \Require $L$ -- множество линейных порядков.
     \Require $D$ -- множество зависимых элементов.
     \Require $\pi$ -- текущий линейный порядок.
     \Require $ctx$ -- контекст алгоритма обхода.
-    \Function{Traverse}{$P$, $L$, $D$, $\pi$, $ctx$}
+    \Ensure $L$ -- множество линейных порядков.
+    \Function{Traverse}{$P$, $D$, $\pi$, $ctx$}
     \If{$P = \emptyset$}
-    \State $L \gets \pi \cup L$ \Comment{Полностью построили
-    линейный порядок}
-    \State \Return
+    \State \Return $\{\pi\}$ \Comment{Линейный порядок
+    полностью построен}
     \EndIf
-    \State $X \gets \{ x \in \min(P) \}$ \label{alg:line:X}
+    \State $X \gets \{ x \in \min(P) \}$
+    \label{alg:line:X}
     \If{$X = \emptyset$}  \label{alg:line:loop}
-    \State \Return \Comment{Найден цикл}
+    \State \Return $\emptyset$ \Comment{Найден цикл}
     \EndIf
+    \State $L \gets \emptyset$
     \If{$\forall x \in X,\ \forall y \in P:\ \{x, y\} \notin D$}
     \label{alg:line:orig_cond}
-    \State \Call{ProcessSet}{$ctx$, $X$, $\pi$} \Comment{Обработка
+    \If{\Call{ProcessSet}{$ctx$, $\pi$, $X$} == Next} \Comment{Обработка
     множества $X$}
-    \State \Call{Traverse}{$P \setminus X$, $L$, $D$, $\pi
+    \State $L \gets L \cup$  \Call{Traverse}{$P \setminus X$, $D$, $\pi
     \stackrel{add}{\longleftarrow} X$, $ctx$}
+    \EndIf
     \EndIf
     \ForAll{$x \in X, y \in P:\ \{x, y\} \in D$}
     \State $D^{*} \gets D \setminus \{x, y\}$ \label{alg:line:delD}
@@ -903,10 +907,13 @@ $D^{*}$ по правилам~\eqref{eq:rules}.
     \label{alg:line:pright}
     \State $P^{\leftarrow} \gets P \cup (y <_{p} x)$
     \label{alg:line:pleft}
-    \State \Call{Traverse}{$P^{\rightarrow}$, $L$, $D^{*}$, $\pi$, $ctx$}
-    \State \Call{Traverse}{$P^{\leftarrow}$, $L$, $D^{*}$, $\pi$, $ctx$}
+    \State $L \gets L \cup$ \Call{Traverse}{$P^{\rightarrow}$,
+    $D^{*}$, $\pi$, $ctx$}
+    \State $L \gets L \cup$ \Call{Traverse}{$P^{\leftarrow}$,
+    $D^{*}$, $\pi$, $ctx$}
     \EndFor
     \EndFunction
+    \State \Return $L$
   \end{algorithmic}
 \end{algorithm}
 
@@ -925,9 +932,11 @@ $D^{*}$ по правилам~\eqref{eq:rules}.
     \begin{algorithmic}[1]
       \setcounter{ALG@line}{8-1}
       \ForAll{$x \in X, y \in P:\ \{x, y\} \notin D$}
-      \State \Call{Process}{$ctx$, $x$, $\pi$} \Comment{Обработка элемента $x$}
-      \State \Call{Traverse}{$P \setminus \{x\}$, $L$, $D$, $\pi
+      \If{\Call{Process}{$ctx$, $x$, $\pi$} == Next}
+      \Comment{Обработка элемента $x$}
+      \State $L \gets L \cup $ \Call{Traverse}{$P \setminus \{x\}$, $D$, $\pi
       x$, $ctx$}
+      \EndIf
       \EndFor
     \end{algorithmic}
   \end{algorithm}
@@ -997,10 +1006,11 @@ $D^{*}$ по правилам~\eqref{eq:rules}.
     \begin{algorithmic}[1]
       \setcounter{ALG@line}{8-1}
       \If{$\forall x \in X,\ \forall y \in P:\ \{x, y\} \notin D$}
-      \State \Call{ProcessSet}{$ctx$, $X$, $\pi$} \Comment{Обработка
+      \If{ \Call{ProcessSet}{$ctx$, $\pi$, $X$} == Next} \Comment{Обработка
       множества $X$}
-      \State \Call{Traverse}{$P \setminus X$, $L$, $D$, $\pi
+      \State $L \gets L \cup $ \Call{Traverse}{$P \setminus X$, $D$, $\pi
       \stackrel{add}{\longleftarrow} X$, $ctx$}
+      \EndIf
       \EndIf
     \end{algorithmic}
   \end{algorithm}
@@ -1101,12 +1111,12 @@ x \in X, \forall y \in P:\ \{x, y\} \notin D$ следует,
     \Ensure Результат обработки элементов.
     \Function{ProcessSet}{$ctx$, $\pi$, $X$}
     \ForAll{$x \in X$}
-    \If{$Process(ctx, x, \pi) = \text{Breadth}$}
-    \State \Return \text{Breadth} \Comment{Прерываем текущий обход}
+    \If{\Call{Process}{$ctx, x, \pi$} == Breadth}
+    \State \Return Breadth \Comment{Прерываем текущий обход}
     \EndIf
     \State $\pi \gets \pi x$
     \EndFor
-    \State \Return \text{Next} \Comment{Продолжаем обход}
+    \State \Return Next \Comment{Продолжаем обход}
     \EndFunction
   \end{algorithmic}
 \end{algorithm}
