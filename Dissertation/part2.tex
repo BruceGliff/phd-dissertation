@@ -429,23 +429,25 @@ $\prec_p$ (см. раздел~\ref{sec:poset}).
   \label{alg:topo}
   \begin{algorithmic}[1]
     \Require $P$ -- частично упорядоченное множество.
-    \Require $L$ -- множество линейных порядков.
     \Require $\pi$ -- текущий линейный порядок.
     \Require $ctx$ -- контекст алгоритма обхода.
-    \Function{Traverse}{$P$, $L$, $\pi$, $ctx$}
+    \Ensure $L$ -- множество линейных порядков.
+    \Function{Traverse}{$P$, $\pi$, $ctx$}
     \If{$P = \emptyset$}
-    \State $L \gets \pi \cup L$ \Comment{Линейный порядок
+    \State \Return $\{\pi\}$ \Comment{Линейный порядок
     полностью построен}
     \EndIf
+    \State $L \gets \emptyset$
     \ForAll{$x \in \min(P)$}
     \State $r \gets$ \Call{Process}{$ctx$, $\pi$, $x$}
     \Comment{Обработка элемента множества}
     \If{$r == \text{Next}$}
-    \State \Call{Traverse}{$P \setminus \{x\}$, $L$, $\pi
+    \State $L \gets L \cup$ \Call{Traverse}{$P \setminus \{x\}$, $\pi
     x$, $ctx$} \Comment{Продолжили
     обход в глубину}
     \EndIf
     \EndFor
+    \State \Return $L$
     \EndFunction
   \end{algorithmic}
 \end{algorithm}
@@ -465,9 +467,29 @@ $P \setminus \{x\}$ и дополненной перестановки $\pi x$. 
 \texttt{Breadth}, напротив, означает, что для текущего элемента обход
 в глубину не выполняется, и алгоритм переходит к следующему минимальному
 элементу в рамках текущего вызова \texttt{Traverse}.
-Процесс завершается, когда множество
-$P$ становится пустым -- в этом случае текущая перестановка $\pi$
-является полным линейным порядком и добавляется в множество $L$.
+Функция \texttt{Process} может быть адаптирована под конкретные
+задачи анализа линейного порядка, однако в рамках данной работы
+необходимо, чтобы обход строил линейные порядки, удовлетворяющие
+аксиомам модели памяти. Поэтому как минимум требуется их проверить,
+как показано в алгоритме~\ref{alg:check-ax-topo}.
+
+\begin{algorithm}[H]
+  \caption{Верификация линейного порядка на соответствие модели памяти}
+  \label{alg:check-ax-topo}
+  \begin{algorithmic}[1]
+    \Require $ctx$ -- контекст алгоритма обхода.
+    \Require $\pi$ -- линейный подпорядок операций.
+    \Require $x$ -- текущая проверяемая операция.
+    \Ensure Результат обработки элементов.
+    \Function{Process}{$ctx$, $\pi$, $x$}
+    \If{\Call{CheckAxioms}{$ctx$, $\pi x$} == True}
+    \State \Return Next \Comment{Продолжаем обход в глубину.}
+    \Else
+    \State \Return Breadth \Comment{Прерываем текущую ветвь обхода.}
+    \EndIf
+    \EndFunction
+  \end{algorithmic}
+\end{algorithm}
 
 \begin{figure}[htbp]
   \centerfloat{
@@ -735,7 +757,8 @@ $O(n!)$ для множеств без рёбер. В практически з�
     \Function{Process}{$ctx$, $\pi$, $x$}
     \State $trace \gets ctx.\text{trace}$ \Comment{Получено состояние
     программы}
-    \If{$reg_{\pi}(x) \in trace$}
+    \If{\Call{CheckAxioms}{$ctx$, $\pi x$} == True \textbf{and}
+    $reg_{\pi}(x) \in trace$}
     \State \Return Next \Comment{Продолжаем обход в глубину.}
     \Else
     \State \Return Breadth \Comment{Прерываем текущую ветвь обхода.}
