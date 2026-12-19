@@ -1,0 +1,14 @@
+\begin{table}[h]
+  \centering
+  \caption{Время анализа локальных операций с памятью (мс)}
+  \label{tab:locals-only}
+  \begin{tabular}{|c|c|c|c|c|}
+    \hline
+    \diagbox{\textbf{Операций на ядро}}{\textbf{Число ядер}}
+    & \textbf{2} & \textbf{4} & \textbf{8} & \textbf{16} \\ \hline
+    1 & 0.0508 & 0.0795 & 0.0564 & 0.0605 \\ \hline
+    10 & 0.0876 & 0.0941 & 0.1399 & 0.2026 \\ \hline
+    100 & 0.219 & 0.383 & 0.690 & 1.506 \\ \hline
+    1000 & 1.571 & 3.931 & 8.157 & 16.444 \\ \hline
+  \end{tabular}
+\end{table}

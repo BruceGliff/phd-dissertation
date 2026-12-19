@@ -1,5 +1,3 @@
-% Please add the following required packages to your document preamble:
-% \usepackage{multirow}
 \begin{table}[ht]
   \centering
   \small
@@ -7,61 +5,63 @@
   \label{tab:timesX2}
   \begin{tabular}{|c|l|>{\centering\arraybackslash}p{1.3cm}|>{\centering\arraybackslash}p{1.3cm}|>{\centering\arraybackslash}p{1.3cm}|>{\centering\arraybackslash}p{1.3cm}|}
     \hline
-    \textbf{\multirow{2}{*}{Количество ядер}} &
-    \multicolumn{1}{|c|}{\textbf{\multirow{2}{*}{Интенсивность взаимодействия}}}
+    \textbf{\multirow{2}{*}{\makecell{Количество \\ ядер}}} &
+    \multicolumn{1}{|c|}{\textbf{\multirow{2}{*}{\makecell{Интенсивность
+    \\ взаимодействия}}}}
     & \multicolumn{4}{|c|}{\textbf{Количество операций на ядро}}
     \\
+    \cline{3-6}
     & \multicolumn{1}{|c|}{}
     & \multicolumn{1}{|c|}{\textbf{2}} & \multicolumn{1}{|c|}{\textbf{4}} &
     \multicolumn{1}{|c|}{\textbf{8}} & \multicolumn{1}{|c|}{\textbf{16}} \\
     \hline
     \multirow{3}{*}{2}               & 0.4
-    & a                     & a                     & a
-    & a                      \\
+    & 0.114                  & 0.125                  & 0.252
+    & 1.049                   \\
     \cline{2-6}
     & 0.7
-    & a                     & a                     & a
-    & a                      \\
+    & 0.126                  & 0.170                  & 0.329
+    & 7.078                   \\
     \cline{2-6}
     & 1.0
-    & a                     & a                     & a
-    & a                      \\
+    & 0.144                  & 0.243                  & 0.628
+    & 30.631                  \\
     \hline
     \multirow{3}{*}{4}               & 0.4
-    & a                     & a                     & a
-    & a                      \\
+    & 0.169                  & 0.843                  & 2.777
+    & 269.886                 \\
     \cline{2-6}
     & 0.7
-    & a                     & a                     & a
-    & a                      \\
+    & 0.248                  & 2.316                  & 105.840
+    & 14\,553.8               \\
     \cline{2-6}
     & 1.0
-    & a                     & a                     & a
-    & a                      \\
+    & 0.578                  & 8.693                  & 1\,242.3
+    & -                       \\
     \hline
     \multirow{3}{*}{8}               & 0.4
-    & a                     & a                     & a
-    & a                      \\
+    & 0.692                  & 23.844                 & 9\,174.6
+    & -                       \\
     \cline{2-6}
     & 0.7
-    & a                     & a                     & a
-    & a                      \\
+    & 4.330                  & 588.482                & -
+    & -                       \\
     \cline{2-6}
     & 1.0
-    & a                     & a                     & a
-    & a                      \\
+    & 33.429                 & 13\,774.5              & -
+    & -                       \\
     \hline
     \multirow{3}{*}{16}              & 0.4
-    & a                     & a                     & a
-    & a                      \\
+    & 38.552                 & 14\,653.1              & -
+    & -                       \\
     \cline{2-6}
     & 0.7
-    & a                     & a                     & a
-    & a                      \\
+    & 6\,298.4               & -                      & -
+    & -                       \\
     \cline{2-6}
     & 1.0
-    & a                     & a                     & a
-    & a \\
+    & 9\,242.6               & -                      & -
+    & - \\
     \hline
   \end{tabular}
 \end{table}
