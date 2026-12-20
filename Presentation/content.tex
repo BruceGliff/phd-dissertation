@@ -163,7 +163,7 @@
       множества: \[P : \forall x \in P \equiv x \text{ -- операция с
       памятью} \]
     \item порядок задаётся ограничениями модели
-      памяти: \[<_p : \forall x, y \in P \mid x <_p y \equiv xy
+      памяти: \[<_P : \forall x, y \in P \mid x <_P y \equiv xy
       \text{ -- PPO}\]
     \item
       элемент $x \in P$, для которого не существует элемента $y \in P$
@@ -507,7 +507,7 @@
   \begin{itemize}
     \item $V_\pi = \{x\} \cup \{y \mid \#_{\pi}(y) <
       \#_{\pi}(x),\ \forall y \in \pi\}$ ;
-    \item $E_\pi = \{(b, a) \mid \{a, b\} \in D \text{ или } a <_p
+    \item $E_\pi = \{(b, a) \mid \{a, b\} \in D \text{ или } a <_P
         b,\ \text{где } \#_{\pi}(a) < \#_{\pi}(b),\ \forall a,b \in
       V_\pi\}$.
   \end{itemize}
