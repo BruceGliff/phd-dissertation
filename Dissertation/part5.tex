@@ -247,7 +247,7 @@ $P^{\rightarrow}$, либо $P^{\leftarrow}$).
   \centering
   \input{Dissertation/images/exp_log_genmc_results_Nx1_genmc_results_1xN_1xN_results_Nx1_results.tex}
   \caption{Сравнение времени построения всех состояний многопоточной
-  программы в случае исследуемого обобщённого подхода и инструмента GenMC}
+  программы в случае исследуемого предлагаемого подхода и инструмента GenMC}
   \label{fig:our-approach-time}
   % also genmc_results_1xN  genmc_results_Nx1
   % ./plot.sh
@@ -259,7 +259,7 @@ $P^{\rightarrow}$, либо $P^{\leftarrow}$).
   \centering
   \input{Dissertation/images/exp_log_Nx1_results_1xN_results_litmus_Nx1_results_litmus.tex}
   \caption{Сравнение времени построения всех состояний многопоточной
-  программы в случае исследуемого обобщённого подхода и инструмента herd7}
+  программы в случае исследуемого предлагаемого подхода и инструмента herd7}
   \label{fig:their-approach-time}
   % also genmc_results_1xN  genmc_results_Nx1
   % ./plot.sh
@@ -269,7 +269,7 @@ $P^{\rightarrow}$, либо $P^{\leftarrow}$).
 
 На рис.~\ref{fig:our-approach-time} показано время построения
 всех состояний в зависимости от количества операций для исследуемого
-обобщённого подхода и инструмента GenMC, а на
+подхода и инструмента GenMC, а на
 рис.~\ref{fig:their-approach-time} -- для того же подхода и
 инструмента herd7.
 Как видно, время работы в сценарии $N \times 1$ растёт как
@@ -295,17 +295,17 @@ $N!$ во всех случаях, так
   % FIX LEGEND,
   % legend should be by color:
   % orange color:
-  %\addlegendentry{\(\displaystyle 1 \times N\) сценарий, обобщённый подход}
+  %\addlegendentry{\(\displaystyle 1 \times N\) сценарий, предлагаемый подход}
   % pink color:
   %\addlegendentry{\(\displaystyle 1 \times N\) сценарий, herd7}
   % green color:
-  %\addlegendentry{\(\displaystyle N \times 1\) сценарий, обобщённый подход}
+  %\addlegendentry{\(\displaystyle N \times 1\) сценарий, предлагаемый подход}
   % blue color:
   %\addlegendentry{\(\displaystyle N \times 1\) сценарий, herd7}
 \end{figure}
 
 На рис.~\ref{fig:all_shapes_cmp} время построения для
-обобщённого подхода и herd7 отнормировано так, чтобы
+предлагаемого подхода и herd7 отнормировано так, чтобы
 отражать сложность алгоритмов построения.
 Учёт аксиом модели памяти при построении допустимых линейных
 порядков позволил решить задачу вычисления всех корректных
@@ -742,8 +742,6 @@ Optimal DPOR~\cite{abdulla2014optimal} и UDPOR~\cite{rodriguez2015unfolding}.
 альтернативных исполнений, и
 характеристикам потребления памяти.
 
-\fixme{fixme: Предлагаемый подход <- обобщённый подход}
-
 \begin{table}[H]
   \centering
   \caption{Сравнение предлагаемого подхода с методами Optimal DPOR и UDPOR}
@@ -849,7 +847,7 @@ Optimal DPOR~\cite{abdulla2014optimal} и UDPOR~\cite{rodriguez2015unfolding}.
 
 \section{Ограничения по количеству операций}\label{sec:nlimits}
 
-Обобщённый подход к~анализу многопоточной программы в~некоторых
+Предлагаемый подход анализа многопоточной программы в~некоторых
 краевых случаях всё ещё сводится к~задаче построения всех
 перестановок без повторений~\cite{comb-an}, например, при наличии $N$~ядер,
 в~каждом из которых одна операция RMW с~памятью, взаимодействующая
